@@ -1,0 +1,8 @@
+public/
+content/
+assets/search-*.json
+assets/_root/*.md
+assets/_root/*.txt
+assets/_root/fr/
+__pycache__/
+*.pyc

@@ -1,0 +1,24 @@
+site_name = "Beonux Typography"
+site_title = "Beonux Typography"
+site_description = "How Beonux uses type: the fonts, the sizes, the x, and how to use them in your own app."
+base_url = "https://typography.beonux.com"
+language = "en-GB"
+
+content_dir = "content"
+template_dir = "_layouts"
+output_dir = "public"
+
+[i18n]
+default_locale = "en"
+locales = ["en", "fr"]
+url_prefix = "sub_path"
+
+[agents]
+agents_txt = true
+ai_plugin = false
+
+[agents.mcp]
+enabled = false
+
+[edge_headers]
+targets = ["cloudflare"]
