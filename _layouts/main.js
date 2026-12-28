@@ -111,10 +111,9 @@
   document.body.appendChild(live);
 
   function confirm(b, label) {
-    var was = b.textContent;
     b.textContent = labelCopied;
     live.textContent = labelCopied;
-    setTimeout(function () { b.textContent = label || was; live.textContent = ""; }, 2000);
+    setTimeout(function () { b.textContent = label; live.textContent = ""; }, 2000);
   }
   function copyButton(getText) {
     var b = document.createElement("button");

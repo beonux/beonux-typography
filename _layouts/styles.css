@@ -963,7 +963,7 @@ kbd {
 .footer-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-m); list-style: none; padding: 0; margin: 0; }
 .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-soft); text-decoration: none; }
 .footer-nav a:hover { color: var(--accent-hover); text-decoration: underline; }
-.footer-legal { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-m); margin-top: var(--space-m); padding-top: var(--space-s); }
+.footer-legal { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-m); margin-top: var(--space-m); padding-top: var(--space-s); }
 /* The rule sits inside the shell padding, on the same edges as the text. */
 .footer-legal::before {
   content: "";
@@ -1147,7 +1147,7 @@ h1 {
 
 /* A consistent proportional rhythm below every heading level. */
 :where(h1, h2, h3, h4, h5, h6) { padding-block-end: calc(1em / var(--gr) / var(--gr)); }
-.site-footer .footer-credit a { display: inline; min-width: 0; min-height: 0; padding: 0; margin: 0; white-space: nowrap; }
+.site-footer .footer-credit a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0; margin: 0; white-space: nowrap; }
 
 /* The canonical three-state mode control; colours from the theme tokens. */
 #mode-toggle.theme-toggle {

@@ -1,7 +1,7 @@
 # Contributing to beonux-typography
 
 1. Branch from `main` as `feat/v<next-version>`. Never commit directly to `main`.
-2. Run `make check` and `make coverage`. Run `make prove` too if you change a size, a space or a colour.
+2. Run `make check`, `make scripts` and `make coverage`. Run `make prove` too if you change a size, a space or a colour.
 3. Add no third-party dependency without approval.
 4. Open a pull request against `main`.
 

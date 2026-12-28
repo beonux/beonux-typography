@@ -315,7 +315,8 @@
       if (target) { e.preventDefault(); window.location.href = target.href; }
       else if (input.value.trim()) { e.preventDefault(); ask = true; render(input.value); }
     } else if (e.key === "Escape") {
-      if (!panel.hidden) { close(); e.stopPropagation(); }
+      // A browser empties a search field on Escape; the first press only closes the panel.
+      if (!panel.hidden) { close(); e.preventDefault(); e.stopPropagation(); }
       else { input.value = ""; ask = false; input.blur(); }
     }
   });

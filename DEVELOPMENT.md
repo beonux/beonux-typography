@@ -8,6 +8,8 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 | `make check` | Builds the site and checks links, fonts, headings, both languages and the Lean facts. |
 | `make test` | Tests the programs in `tools/`. |
 | `make coverage` | Fails if a line of a Python program in `tools/` never runs in a test. |
+| `make scripts` | Uses the built site in Chrome, with keys and with a finger. Fails if a part of a script never runs. |
+| `make bench` | Measures the scripts in Chrome and each step of the build. |
 | `make prove` | Checks sizes, spaces and colours with Lean. |
 
 ## How it fits together
@@ -20,6 +22,8 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 6. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.
 
 `tools/coverage.py` is the same file as in beonux-fonts.
+
+`tests/chrome.py` gives Chrome its orders over two pipes, so no package is needed. The tests load the scripts as they are written, because the site serves them in a small form where a fault has no line. They also open every finished page on a phone and on a wide screen: nothing may complain, no page may be wider than its window, and every control must be at least 44 by 44 pixels, except a link inside a sentence.
 
 ## What Lean does not check
 

@@ -1,4 +1,4 @@
-.PHONY: build check test coverage prove preview
+.PHONY: build check test coverage scripts bench prove preview
 
 build:
 	@python3 tools/build_content.py
@@ -21,6 +21,14 @@ test:
 # Fails if a line of a program in tools/ never runs in a test.
 coverage:
 	@python3 tools/coverage.py
+
+# Uses the built site in Chrome. Fails if a part of a script never runs in a test.
+scripts:
+	@python3 tests/scripts.py
+
+# How long the scripts and the programs take. Wants a quiet computer.
+bench:
+	@python3 tests/bench.py
 
 prove:
 	@python3 tools/facts.py --check
