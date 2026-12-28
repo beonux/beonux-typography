@@ -446,7 +446,7 @@ def llms(pages, site: dict) -> tuple[str, str]:
         out.append("")
     out += ["## Optional", "", "- [llms-full.txt](llms-full.txt): every page in reading order, in one file", ""]
     full = [f"# {site['site_name']}", "", f"> {site['site_description']}", ""]
-    for path, meta, _h, body in pages:
+    for _path, meta, _h, body in pages:
         full.append(markdown_copy(meta, body))
     return "\n".join(out), "\n".join(full)
 
