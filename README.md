@@ -5,12 +5,13 @@ The website typography.beonux.com: how Beonux uses type, in English and French. 
 - Write in `pages/en` and `pages/fr`. The shared labels are in `tools/labels.toml`.
 - `make preview` builds the site and serves it on http://127.0.0.1:8790/.
 - `make check` must pass before the site goes online. It fails while a finished font is missing.
+- `make coverage` tests the programs, and `make prove` checks sizes, spaces and colours with Lean. See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 The fonts in `assets/_root/fonts` are copies from beonux-fonts. Replace them only with released files.
 
 ## Build
 
-You need Python 3.11 or later and `ssg` 0.0.77:
+You need Python 3.12 or later and `ssg` 0.0.77:
 
 ```sh
 cargo install --locked --version 0.0.77 ssg

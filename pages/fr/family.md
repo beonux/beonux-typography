@@ -1,5 +1,5 @@
 title: La famille de polices | Beonux Typographie
-description: Découvrez Beonux Display, Beonux Sans, Caption, Compact et Mono. Essayez chacune avec vos mots, à toutes les tailles et graisses.
+description: Découvrez Beonux Display, Beonux Sans, Compact, Serif et Mono. Essayez chacune avec vos mots, à toutes les tailles et graisses.
 crumb: La famille de polices
 headline: La famille de polices
 lead: Une famille, une voix. Chaque police a son rôle, et toutes vont bien ensemble.
@@ -8,7 +8,7 @@ lead: Une famille, une voix. Chaque police a son rôle, et toutes vont bien ense
 
 <div class="specimen type-try" data-type-try>
 <div class="type-try-controls">
-<label>Police <select data-try="font"><option value="f-display">Beonux Display</option><option value="f-sans">Beonux Sans</option><option value="f-caption">Beonux Sans Caption</option><option value="f-compact">Beonux Sans Compact</option></select></label>
+<label>Police <select data-try="font"><option value="f-display">Beonux Display</option><option value="f-sans">Beonux Sans</option><option value="f-caption">Beonux Sans Caption</option><option value="f-compact">Beonux Sans Compact</option><option value="f-serif">Beonux Serif</option><option value="f-serif-display">Beonux Serif Display</option><option value="f-mono">Beonux Sans Mono</option></select></label>
 <label>Graisse <input data-try="weight" type="range" min="100" max="900" step="100" value="600"></label>
 <label>Taille <input data-try="size" type="range" min="11" max="89" step="1" value="55"></label>
 </div>
@@ -54,12 +54,30 @@ Regardez le I majuscule, le l minuscule et le chiffre 1. Le l a une petite queue
 <p class="cap">Compact</p>
 </div>
 
+## Beonux Serif
+
+**Beonux Serif Display** est faite pour les titres calmes, comme un livre ou une invitation. Comme Beonux Display, elle porte [le x](/fr/the-x/). Huit graisses, en romain et en italique.
+
+<div class="specimen">
+<p class="f-serif-display s34"><span class="w2">Thin</span> <span class="w3">Light</span> <span class="w4">Regular</span> <span class="w5">Medium</span> <span class="w6">Semibold</span> <span class="w7">Bold</span> <span class="w8">Heavy</span> <span class="w9">Black</span></p>
+<p class="f-serif-display s34 ital"><span class="w2">Thin</span> <span class="w3">Light</span> <span class="w4">Regular</span> <span class="w5">Medium</span> <span class="w6">Semibold</span> <span class="w7">Bold</span> <span class="w8">Heavy</span> <span class="w9">Black</span></p>
+</div>
+
+**Beonux Serif** est faite pour les longues lectures. Ses capitales ont la hauteur de celles de Beonux Sans : les deux tiennent sur une même ligne. Son x est entier.
+
+<div class="specimen">
+<p class="f-serif s18 w4">La pluie avait cessé avant midi. Elle ouvrit la fenêtre, mit l’eau à chauffer et relut la première page, lentement cette fois.</p>
+<p class="cap">Beonux Serif</p>
+</div>
+
 ## Beonux Sans Mono
 
-Pour le code et le terminal. Tous les caractères ont la même largeur, et le zéro est barré.
+Pour le code et le terminal. Tous les caractères ont la même largeur, et le zéro est barré. Six graisses, en romain et en italique.
 
 <div class="specimen">
 <p class="f-mono s18">let size = 13 * 1.618; // 0O 1lI {}</p>
+<p class="f-mono s18"><span class="w3">Light</span> <span class="w4">Regular</span> <span class="w5">Medium</span> <span class="w6">Semibold</span> <span class="w7">Bold</span> <span class="w8">Heavy</span></p>
+<p class="f-mono s18 ital"><span class="w3">Light</span> <span class="w4">Regular</span> <span class="w5">Medium</span> <span class="w6">Semibold</span> <span class="w7">Bold</span> <span class="w8">Heavy</span></p>
 </div>
 
 ## Toutes les autres écritures

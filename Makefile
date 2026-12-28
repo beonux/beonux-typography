@@ -1,4 +1,4 @@
-.PHONY: build check preview
+.PHONY: build check test coverage prove preview
 
 build:
 	@python3 tools/build_content.py
@@ -12,6 +12,18 @@ build:
 # Fails while a finished font is missing, so an unfinished page cannot go online.
 check: build
 	@python3 tools/check.py
+	@python3 tools/facts.py --check
+
+test:
+	@python3 -m unittest discover -s tests
+
+# Fails if a line of a program in tools/ never runs in a test.
+coverage:
+	@python3 tools/coverage.py
+
+prove:
+	@python3 tools/facts.py --check
+	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
 
 preview: build
 	@python3 -m http.server 8790 --directory public --bind 127.0.0.1
