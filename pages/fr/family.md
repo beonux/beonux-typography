@@ -2,7 +2,7 @@ title: La famille de polices | Beonux Typographie
 description: Découvrez Beonux Display, Beonux Sans, Compact, Serif et Mono. Essayez chacune avec vos mots, à toutes les tailles et graisses.
 crumb: La famille de polices
 headline: La famille de polices
-lead: Une famille, une voix. Chaque police a son rôle, et toutes vont bien ensemble.
+lead: Une famille, une voix. La famille grandit encore. Cette page montre sept de ses polices.
 ---
 ## Essayer
 
@@ -80,6 +80,8 @@ Pour le code et le terminal. Tous les caractères ont la même largeur, et le z�
 <p class="f-mono s18 ital"><span class="w3">Light</span> <span class="w4">Regular</span> <span class="w5">Medium</span> <span class="w6">Semibold</span> <span class="w7">Bold</span> <span class="w8">Heavy</span></p>
 </div>
 
-## Toutes les autres écritures
+## Autres écritures
 
 170 autres polices couvrent d’autres écritures et symboles, de l’arabe au japonais. Chacune part d’une police libre Noto, réglée sur la hauteur de Beonux Sans.
+
+**Il manque encore :** environ 72 000 caractères chinois rares, et environ 6 500 autres signes, surtout des hiéroglyphes égyptiens.

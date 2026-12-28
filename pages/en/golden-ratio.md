@@ -2,7 +2,7 @@ title: The golden ratio in our type | Beonux Typography
 description: One number, about 1.618, links our text sizes, the curves of our titles and the opening of the x. See what follows it, what does not, and how we check.
 crumb: The golden ratio
 headline: The golden ratio
-lead: One number links our sizes, our curves and our x. We do not only say so. A computer proof checks the finished fonts.
+lead: One number links our sizes, our curves and our x. We do not only say so. A computer proof checks the font files.
 ---
 ## Sizes
 
@@ -41,6 +41,6 @@ We would rather tell you than let you find out.
 
 ## How we check
 
-We measure the finished font files, not our drawings. Then [Lean](https://lean-lang.org/), a program that checks proofs, compares the curves and the x with the rule. It does this again on every change.
+We measure the font files, not our drawings. Then [Lean](https://lean-lang.org/), a program that checks proofs, compares the curves and the x with the rule. It does this again on every change.
 
 The measurements and the proof are open. You can run them yourself from the [font repository](https://github.com/beonux/beonux-fonts).

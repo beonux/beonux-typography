@@ -17,7 +17,7 @@ lead: The Beonux fonts are free. Use them at home, at work and in your own produ
 | Beonux Sans Mono | [Light](/fonts/beonux-sans-mono-light.woff2) · [Regular](/fonts/beonux-sans-mono.woff2) · [Medium](/fonts/beonux-sans-mono-medium.woff2) · [Semibold](/fonts/beonux-sans-mono-semibold.woff2) · [Bold](/fonts/beonux-sans-mono-bold.woff2) · [Heavy](/fonts/beonux-sans-mono-heavy.woff2) |
 | Beonux Sans Mono, italic | [Light](/fonts/beonux-sans-mono-light-italic.woff2) · [Regular](/fonts/beonux-sans-mono-italic.woff2) · [Medium](/fonts/beonux-sans-mono-medium-italic.woff2) · [Semibold](/fonts/beonux-sans-mono-semibold-italic.woff2) · [Bold](/fonts/beonux-sans-mono-bold-italic.woff2) · [Heavy](/fonts/beonux-sans-mono-heavy-italic.woff2) |
 
-For your computer, take the TrueType files from the [font repository](https://github.com/beonux/beonux-fonts). You will find every style and the fonts for other scripts there too.
+For your computer, take the TrueType files from the [font repository](https://github.com/beonux/beonux-fonts). The family is not finished. You will find the files we have so far there.
 
 On Beonux itself, there is nothing to install.
 

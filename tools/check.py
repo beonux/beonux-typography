@@ -66,6 +66,16 @@ def page_faults(name, page, pages):
     yield from (f"picture not on cloudcdn.pro: {x}" for x in page.images if not x.startswith("https://cloudcdn.pro/"))
 
 
+def map_faults(pages):
+    """The site map lists every page once, and nothing else. No page names a second address."""
+    listed = re.findall(r"<loc>https://typography\.beonux\.com(/[^<]*)</loc>", (PUBLIC / "sitemap.xml").read_text(encoding="utf-8"))
+    wanted = sorted(name for name in pages if "404" not in name)
+    if sorted(listed) != wanted:
+        yield f"site map: {len(listed)} addresses for {len(wanted)} pages, or other ones"
+    for name, page in sorted(pages.items()):
+        yield from (f"{name}: second address {x}" for x in page.links if x.startswith("https://typography.") and x.endswith("index.html"))
+
+
 def main():
     pages = load()
     faults = [f"{n}: {f}" for n, p in sorted(pages.items()) for f in page_faults(n, p, pages)]
@@ -75,6 +85,7 @@ def main():
             faults.append(f"{name}: French has {len(other.heads)} headings, English {len(page.heads)}")
         if not name.startswith("/fr/") and other is None:
             faults.append(f"{name}: no French page")
+    faults += map_faults(pages)
     css = STYLES.read_text(encoding="utf-8")
     for url in sorted(set(re.findall(r'url\(["\']?([^"\')]+)', css))):
         if url.startswith("/") and not (PUBLIC / url.lstrip("/")).is_file():

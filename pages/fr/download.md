@@ -17,7 +17,7 @@ lead: Les polices Beonux sont gratuites. Utilisez-les chez vous, au travail et d
 | Beonux Sans Mono | [Light](/fonts/beonux-sans-mono-light.woff2) · [Regular](/fonts/beonux-sans-mono.woff2) · [Medium](/fonts/beonux-sans-mono-medium.woff2) · [Semibold](/fonts/beonux-sans-mono-semibold.woff2) · [Bold](/fonts/beonux-sans-mono-bold.woff2) · [Heavy](/fonts/beonux-sans-mono-heavy.woff2) |
 | Beonux Sans Mono, italique | [Light](/fonts/beonux-sans-mono-light-italic.woff2) · [Regular](/fonts/beonux-sans-mono-italic.woff2) · [Medium](/fonts/beonux-sans-mono-medium-italic.woff2) · [Semibold](/fonts/beonux-sans-mono-semibold-italic.woff2) · [Bold](/fonts/beonux-sans-mono-bold-italic.woff2) · [Heavy](/fonts/beonux-sans-mono-heavy-italic.woff2) |
 
-Pour votre ordinateur, prenez les fichiers TrueType dans le [dépôt des polices](https://github.com/beonux/beonux-fonts). Vous y trouverez aussi tous les styles et les autres écritures.
+Pour votre ordinateur, prenez les fichiers TrueType dans le [dépôt des polices](https://github.com/beonux/beonux-fonts). La famille n’est pas terminée. Vous y trouverez les fichiers déjà prêts.
 
 Sur Beonux, il n’y a rien à installer.
 

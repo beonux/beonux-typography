@@ -2,7 +2,7 @@ title: The font family | Beonux Typography
 description: Meet Beonux Display, Beonux Sans, Compact, Serif and Mono. Try each one in your own words, at any size and weight.
 crumb: The font family
 headline: The font family
-lead: One family, one voice. Each font has its own job, and they all look right together.
+lead: One family, one voice. The family is still growing. This page shows seven of its fonts.
 ---
 ## Try them
 
@@ -80,6 +80,8 @@ For code and the terminal. Every character has the same width, and zero has a st
 <p class="f-mono s18 ital"><span class="w3">Light</span> <span class="w4">Regular</span> <span class="w5">Medium</span> <span class="w6">Semibold</span> <span class="w7">Bold</span> <span class="w8">Heavy</span></p>
 </div>
 
-## Every other script
+## Other scripts
 
 170 more fonts cover other scripts and symbols, from Arabic to Japanese. Each is based on an open Noto font and set to match the height of Beonux Sans.
+
+**Still missing:** about 72,000 rare Chinese characters, and about 6,500 other signs, most of them Egyptian hieroglyphs.

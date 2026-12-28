@@ -2,7 +2,7 @@ title: Typography | Beonux
 description: How Beonux uses type. Pick a readable size, show what matters first, use the Beonux fonts, and let people choose the text size they need.
 crumb: Typography
 headline: Typography
-lead: Good type is easy to read, shows what matters first and feels like Beonux. This guide helps you do all three.
+lead: Beonux is a Linux desktop. Its fonts are free to use in your own work. This guide helps you make text easy to read.
 ---
 ## Keep text easy to read
 
@@ -48,7 +48,7 @@ lead: Good type is easy to read, shows what matters first and feels like Beonux.
 
 **Use Beonux Sans Mono for code.** Every character has the same width, so columns line up.
 
-The [font family](/family/) shows them all. The [text styles](/text-styles/) tell you which size to use where.
+The [font family](/family/) shows these fonts. The [text styles](/text-styles/) tell you which size to use where.
 
 ## Bring your own font
 
@@ -63,7 +63,7 @@ Keep menus and buttons in Beonux Sans, so that your app feels at home.
 
 ## Let people choose their size
 
-People set their text size in System Settings, under Appearance. Your app should follow it.
+People set their text size in System Settings, under Appearance. Today it changes the bar, the launcher and the panels, but not yet the apps. Make your app ready for larger text now.
 
 **Let text wrap.** Do not cut it off. Text can be much longer in another language.
 
@@ -71,9 +71,9 @@ People set their text size in System Settings, under Appearance. Your app should
 
 **Make symbols grow with text.** A small symbol beside large text is hard to see.
 
-## Welcome every language
+## Welcome other languages
 
-Beonux Sans draws Latin, Greek and Cyrillic letters. More fonts in the family cover other scripts, from Arabic to Japanese. Beonux picks the right one for you.
+Beonux Sans draws Latin, Greek and Cyrillic letters. More fonts in the family cover other scripts, from Arabic to Japanese. Beonux picks the right one for you. Some rare characters are [still missing](/family/#other-scripts).
 
 <div class="specimen">
 <p class="f-sans s18 w5" lang="fr">À l’œuvre, déjà Noël</p>

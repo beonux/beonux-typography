@@ -171,9 +171,11 @@ class Check(Case):
         head = f'<title>{title}</title><meta name="description" content="{about}">'
         self.write(f"public/{name}", f"<html><head>{head}</head><body>{body}</body></html>")
 
-    def run_check(self, css=""):
+    def run_check(self, css="", finish=True):
         self.write("_layouts/styles.css", css)
         self.write("public/assets/search-en.json", "{}")
+        if finish:
+            start("finish", self.root)
         return start("check", self.root)
 
     def both(self, body):
@@ -201,6 +203,23 @@ class Check(Case):
                 self.both(body)
                 status, said = self.run_check()
                 self.assertEqual((status, fault in said), (1, True), said)
+
+    def test_each_page_has_one_address_and_is_on_the_map(self):
+        self.both("<h1>T</h1>")
+        self.page("404/index.html")
+        self.page("fr/404/index.html")
+        self.write("public/sitemap-en.xml", "")
+        self.assertEqual(self.run_check()[0], 0)
+        self.assertFalse((self.root / "public/sitemap-en.xml").exists())
+        text = (self.root / "public/sitemap.xml").read_text(encoding="utf-8")
+        self.assertEqual((text.count("<loc>"), "404" in text, 'hreflang="fr" href="https://typography.beonux.com/fr/"' in text), (2, False, True))
+        second = '<h1>T</h1><a href="https://typography.beonux.com/fr/index.html">t</a>'
+        self.both(second)
+        said = self.run_check(finish=False)[1]
+        self.assertIn("second address https://typography.beonux.com/fr/index.html", said)
+        self.assertEqual(self.run_check()[0], 0)
+        self.write("public/sitemap.xml", "")
+        self.assertIn("site map: 0 addresses for 2 pages", self.run_check(finish=False)[1])
 
     def test_long_title_and_short_description(self):
         self.page("index.html", title="T" * 61, about="Short")
