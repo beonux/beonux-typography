@@ -2,7 +2,7 @@ title: Typographie | Beonux
 description: La typographie de Beonux. Choisir une taille lisible, montrer l’essentiel, utiliser les polices Beonux et laisser chacun régler la taille du texte.
 crumb: Typographie
 headline: Typographie
-lead: Beonux est un bureau Linux. Ses polices sont gratuites, aussi pour vos projets. Ce guide vous aide à rendre un texte facile à lire.
+lead: Beonux est un bureau Linux. Ses polices sont gratuites, y compris pour vos projets. Ce guide vous aide à rendre un texte facile à lire.
 ---
 ## Un texte facile à lire
 
@@ -48,7 +48,7 @@ lead: Beonux est un bureau Linux. Ses polices sont gratuites, aussi pour vos pro
 
 **Beonux Sans Mono pour le code.** Tous les caractères ont la même largeur : les colonnes restent droites.
 
-La [famille de polices](/fr/family/) montre ces polices. Les [styles de texte](/fr/text-styles/) disent quelle taille choisir.
+Vous les verrez toutes les trois sur [la page de la famille](/fr/family/). Les [styles de texte](/fr/text-styles/) disent quelle taille choisir.
 
 ## Apporter votre police
 
@@ -63,7 +63,7 @@ Gardez Beonux Sans pour les menus et les boutons : votre application sera chez e
 
 ## Laisser chacun choisir sa taille
 
-La taille du texte se règle dans Réglages système, sous Apparence. Aujourd’hui, elle change la barre, le lanceur et les panneaux, mais pas encore les applications. Préparez dès maintenant la vôtre à un texte plus grand.
+La taille du texte se règle dans System Settings, sous Appearance. Aujourd’hui, elle change la barre, le lanceur et les panneaux, mais pas encore les applications. Préparez dès maintenant la vôtre à un texte plus grand.
 
 **Laissez le texte passer à la ligne.** Ne le coupez pas. Un texte peut être bien plus long dans une autre langue.
 

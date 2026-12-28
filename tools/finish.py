@@ -22,10 +22,19 @@ def entry(path):
     return f"<url><loc>{SITE}{path}</loc>{others}</url>\n"
 
 
+def french(page):
+    """French keeps a sign, a unit or the end of a number on the line of what it belongs to. Tags, code and scripts stay."""
+    parts = re.split(r"(<(?:script|style|code|pre|svg)\b.*?</(?:script|style|code|pre|svg)>|<[^>]*>)", page, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r" (?=[:;!?»])|(?<=«) |(?<=\d) (?=(?:\d{3}|px)\b)", "\u00a0", parts[i])
+    return "".join(parts)
+
+
 def main():
     for page in PUBLIC.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
-        page.write_text(re.sub(rf'(href="{SITE}/[^"]*?)index\.html"', r'\1"', text), encoding="utf-8")
+        text = re.sub(rf'(href="{SITE}/[^"]*?)index\.html"', r'\1"', text)
+        page.write_text(french(text) if "fr" in page.relative_to(PUBLIC).parts else text, encoding="utf-8")
     for old in PUBLIC.glob("*sitemap*.xml"):
         old.unlink()
     (PUBLIC / "sitemap.xml").write_text(HEAD + "".join(map(entry, addresses())) + "</urlset>\n", encoding="utf-8")

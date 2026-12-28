@@ -23,7 +23,7 @@ Sur Beonux, il n’y a rien à installer.
 
 ## Ce que vous pouvez faire
 
-Les polices suivent la licence SIL Open Font 1.1 : [Beonux Sans et Display](/fonts/OFL-Beonux-Sans.txt), [Beonux Serif](/fonts/OFL-Beonux-Serif.txt), [Beonux Sans Mono](/fonts/OFL-Beonux-Sans-Mono.txt).
+Les polices sont sous licence SIL Open Font License 1.1 : [Beonux Sans et Display](/fonts/OFL-Beonux-Sans.txt), [Beonux Serif](/fonts/OFL-Beonux-Serif.txt), [Beonux Sans Mono](/fonts/OFL-Beonux-Sans-Mono.txt).
 
 - **Utilisez-les** dans tout travail, privé ou payant.
 - **Placez-les** dans votre application ou votre site.
@@ -38,4 +38,4 @@ La licence couvre les polices. Elle ne couvre ni le nom Beonux, ni le symbole b,
 
 ## D’où elles viennent
 
-Beonux Sans et Beonux Display partent d’[Inter](https://rsms.me/inter/), de Rasmus Andersson et de ses contributeurs. Beonux Serif est adaptée de [Source Serif 4](https://github.com/adobe-fonts/source-serif), de Frank Grießhammer chez Adobe. Les polices des autres écritures partent de [Noto](https://fonts.google.com/noto). Merci à toutes les personnes qui les ont faites, et qui ont choisi de les partager.
+Beonux Sans et Beonux Display partent d’[Inter](https://rsms.me/inter/), de Rasmus Andersson et de ses contributeurs. Beonux Serif est adaptée de [Source Serif 4](https://github.com/adobe-fonts/source-serif), dessinée par Frank Grießhammer chez Adobe. Les polices des autres écritures partent de [Noto](https://fonts.google.com/noto). Merci à toutes les personnes qui les ont faites, et qui ont choisi de les partager.

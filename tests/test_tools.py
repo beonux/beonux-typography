@@ -221,6 +221,12 @@ class Check(Case):
         self.write("public/sitemap.xml", "")
         self.assertIn("site map: 0 addresses for 2 pages", self.run_check(finish=False)[1])
 
+    def test_french_has_no_break_spaces_outside_code(self):
+        self.both('<h1>Oui : « 72 000 » de 13 px !</h1><p title="a : b">c</p><code>d : 1 000</code>')
+        self.assertEqual(self.run_check()[0], 0)
+        self.assertIn('<h1>Oui_: «_72_000_» de 13_px_!</h1><p title="a : b">c</p><code>d : 1 000</code>', (self.root / "public/fr/index.html").read_text(encoding="utf-8").replace("\u00a0", "_"))
+        self.assertNotIn("\u00a0", (self.root / "public/index.html").read_text(encoding="utf-8"))
+
     def test_long_title_and_short_description(self):
         self.page("index.html", title="T" * 61, about="Short")
         self.page("fr/index.html")

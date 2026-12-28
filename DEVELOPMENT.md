@@ -15,7 +15,7 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 1. `tools/build_content.py` joins the pages with the shared labels and writes `content/`.
 2. `tools/build_search.py` writes the search index and the Markdown copies.
 3. `ssg` builds `public/`.
-4. `tools/finish.py` gives each page one address and writes `sitemap.xml`.
+4. `tools/finish.py` gives each page one address, writes `sitemap.xml` and sets the no-break spaces of French.
 5. `tools/check.py` checks what came out.
 6. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.
 

@@ -56,17 +56,17 @@ Regardez le I majuscule, le l minuscule et le chiffre 1. Le l a une petite queue
 
 ## Beonux Serif
 
-**Beonux Serif Display** est faite pour les titres calmes, comme un livre ou une invitation. Comme Beonux Display, elle porte [le x](/fr/the-x/). Huit graisses, en romain et en italique.
+**Beonux Serif Display** est faite pour les titres calmes, comme ceux d’un livre ou d’une invitation. Comme Beonux Display, elle porte [le x](/fr/the-x/). Huit graisses, en romain et en italique.
 
 <div class="specimen">
 <p class="f-serif-display s34"><span class="w2">Thin</span> <span class="w3">Light</span> <span class="w4">Regular</span> <span class="w5">Medium</span> <span class="w6">Semibold</span> <span class="w7">Bold</span> <span class="w8">Heavy</span> <span class="w9">Black</span></p>
 <p class="f-serif-display s34 ital"><span class="w2">Thin</span> <span class="w3">Light</span> <span class="w4">Regular</span> <span class="w5">Medium</span> <span class="w6">Semibold</span> <span class="w7">Bold</span> <span class="w8">Heavy</span> <span class="w9">Black</span></p>
 </div>
 
-**Beonux Serif** est faite pour les longues lectures. Ses capitales ont la hauteur de celles de Beonux Sans : les deux tiennent sur une même ligne. Son x est entier.
+**Beonux Serif** est faite pour les longues lectures. Ses capitales ont la hauteur de celles de Beonux Sans : les deux tiennent sur une même ligne. Son x n’a pas d’ouverture.
 
 <div class="specimen">
-<p class="f-serif s18 w4">La pluie avait cessé avant midi. Elle ouvrit la fenêtre, mit l’eau à chauffer et relut la première page, lentement cette fois.</p>
+<p class="f-serif s18 w4">La pluie avait cessé avant midi. Elle ouvrit la fenêtre, mit de l’eau à chauffer et relut la première page, lentement cette fois.</p>
 <p class="cap">Beonux Serif</p>
 </div>
 
