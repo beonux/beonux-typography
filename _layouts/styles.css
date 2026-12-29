@@ -1046,6 +1046,10 @@ kbd {
   .doc-main { padding-top: var(--space-m); }
 }
 
+/* The page comes with its folds open, for a reader without scripts. On a narrow
+ * screen main.js closes them: show them closed from the start, or all below jumps. */
+@media (max-width: 80rem) { html:not(.no-js) .doc-toc.fold:not(.is-set) > :not(summary) { display: none; } }
+@media (max-width: 56rem) { html:not(.no-js) .doc-side.fold:not(.is-set) > :not(summary) { display: none; } }
 .fold-h { list-style: none; }
 .fold-h::-webkit-details-marker { display: none; }
 .fold-h::after {

@@ -10,3 +10,4 @@
 - Escape closes the search and keeps the words; a second Escape empties the field.
 - Make the last link of every page large enough for a finger.
 - Write the README in the form that all Beonux repositories share, with the list of them.
+- Show the folded parts closed from the start on a phone, so that the page no longer jumps while it loads.

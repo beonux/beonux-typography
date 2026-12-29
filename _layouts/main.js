@@ -57,6 +57,7 @@
     for (var i = 0; i < folds.length; i++) {
       var q = folds[i].classList.contains("doc-toc") ? mid : narrow;
       folds[i].open = !q.matches;
+      folds[i].classList.add("is-set");
     }
   }
   syncFolds();

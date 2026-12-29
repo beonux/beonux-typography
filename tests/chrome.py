@@ -23,9 +23,12 @@ class Site(http.server.SimpleHTTPRequestHandler):
 
     extra: dict[str, tuple[int, str, str]] = {}
     stay = False
+    slow_fonts = 0.0
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        if path.startswith("/fonts/"):
+            time.sleep(self.slow_fonts)
         if path == "/favicon.ico" or self.stay and self.headers.get("Sec-Fetch-Mode") == "navigate":
             # No content. After a click the browser stays on its page, and the test can go on reading it.
             self.send_response(204)

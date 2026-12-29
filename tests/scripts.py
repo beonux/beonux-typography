@@ -340,6 +340,23 @@ class Scripts(unittest.TestCase):
 
     # The site as it is served
 
+    def test_a_phone_does_not_jump_while_it_loads(self):
+        """The folds close and our fonts come late. Below 0.1 is good, half of it is allowed here."""
+        watch = "window.moved = 0; new PerformanceObserver(all => all.getEntries().forEach(one => { moved += one.value })).observe({type: 'layout-shift', buffered: true})"
+        self.chrome.call("Network.enable")
+        self.chrome.call("Network.setCacheDisabled", cacheDisabled=True)
+        Site.slow_fonts = 0.4
+        for page in ("/", "/fr/"):
+            for width in (360, 390, 412):
+                with self.subTest(page, width=width):
+                    self.chrome.open(page, width, first=watch)
+                    self.until("document.fonts.ready.then(() => document.fonts.check('600 96px \"Beonux Display\"'))")
+                    # Two pictures later the browser has said what moved.
+                    self.run_js("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 100))))")
+                    self.assertLess(self.run_js("moved"), 0.05)
+        Site.slow_fonts = 0.0
+        self.chrome.call("Network.setCacheDisabled", cacheDisabled=False)
+
     def test_no_page_complains_and_every_control_fits_a_finger(self):
         """At least 44 by 44, except links inside a sentence, on a phone and on a wide screen."""
         small = f"""[...document.querySelectorAll('a, button, input, select, summary, [role=textbox]')].filter({SEEN}).filter(e => {{
