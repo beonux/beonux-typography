@@ -42,6 +42,25 @@ def as_written(name):
     page = (ROOT / f"public/{name}index.html").read_text(encoding="utf-8")
     page = re.sub(r'<script src="/(?:assets/)?([a-z-]+)\.\w+\.js"( defer)?[^>]*>', r'<script src="/\1.js"\2>', page)
     return re.sub(r"/assets/docs-search\.\w+\.js", "/docs-search.js", page)
+# Where the opening of every Beonux site stands, so that nothing jumps from one site to the other: the height of the
+# header, the left edge of the logo, the top of title and button, and left, top and width of the computers.
+# This table is the same in all repositories. Change it in all of them, or in none.
+PLACES = {(1920, 945): (65, 106, 126, 361, 489, 430, 942), (1440, 900): (65, 79, 124, 344, 275, 412, 890),
+          (1280, 720): (65, 70, 117, 307, 325, 371, 631), (820, 1106): (61, 45, 124, 292, 138, 437, 544),
+          (390, 664): (61, 20, 112, 339, 12, 426, 367)}
+NAMES = ("header height", "logo", "title", "button", "left of the computers", "top of the computers", "width of the computers")
+PLACES_JS = """(async () => {
+  await document.fonts.ready;
+  scrollTo(0, 0);
+  await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const box = name => document.querySelector(name)?.getBoundingClientRect();
+  const title = document.querySelector('.opening h1'), computers = box('.opening .machines');
+  if (!title || !computers) return null;
+  const words = document.createRange();
+  words.selectNodeContents(title.lastChild);
+  return [box('.site-header').height, box('.site-header .brand').left, words.getBoundingClientRect().top,
+          box('.opening .btn').top, computers.left, computers.top, computers.width];
+})()"""
 
 
 class Scripts(unittest.TestCase):
@@ -114,6 +133,19 @@ class Scripts(unittest.TestCase):
                 self.chrome.call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=1, mobile=width < 600)
                 over = self.chrome.run("document.fonts.ready.then(() => Math.round(document.querySelector('.machines').getBoundingClientRect().bottom - innerHeight))")
                 self.assertLessEqual(over, 0, f"{path} at {width} by {height}")
+
+    def test_the_opening_stands_where_every_beonux_site_has_it(self):
+        """Nothing may jump when a reader goes from one site to another. Two pixels are allowed."""
+        # The places are those of a window without a scroll bar, as on a phone or a Mac.
+        self.chrome.call("Emulation.setScrollbarsHidden", hidden=True)
+        self.addCleanup(self.chrome.call, "Emulation.setScrollbarsHidden", hidden=False)
+        for path in ("/", "/fr/"):
+            self.chrome.open(path)
+            for (width, height), places in PLACES.items():
+                with self.subTest(path, width=width):
+                    self.chrome.call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=1, mobile=width < 600)
+                    far = {name: f"{round(seen)}, not {place}" for name, place, seen in zip(NAMES, places, self.run_js(PLACES_JS), strict=True) if abs(seen - place) > 2}
+                    self.assertEqual(far, {})
 
     def test_colours_go_from_the_system_to_light_and_dark(self):
         self.chrome.open("/all/", first="localStorage.clear()")
