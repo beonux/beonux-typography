@@ -1,6 +1,6 @@
 {
   // The top level is the preview Worker; env.production serves typography.beonux.com.
-  
+  "$schema": "tools/node_modules/wrangler/config-schema.json",
   "name": "beonux-typography-preview",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,

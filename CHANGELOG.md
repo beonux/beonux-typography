@@ -4,6 +4,7 @@
 
 - First version of the site: seven pages in English and French.
 - Get ready for Cloudflare: a page for lost visitors in both languages, security headers, a security contact, and no empty copies of feeds and lists.
+- Publish with a workflow: a preview for a pull request, the live site from main only. The tool is wrangler 4.173.1, locked with every package it brings.
 - Refuse to go online while a picture is missing on cloudcdn.pro (`make live-pictures`).
 - Make every entry of the opened menu wide enough for a finger, and check the open menu on every page.
 - Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.
