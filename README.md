@@ -119,6 +119,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | :--- | :--- | :--- |
 | Pages | Typography, text styles, the x, the font family, the golden ratio, in your app, download | Written |
 | Languages | English and French, with the same headings | Written |
+| Download | TrueType and web files of the seven fonts, and one ZIP | Works |
 | Search | Finds sections and quotes answers, in the browser | Works |
 | Colours | Light, dark, or as the system says | Works |
 | Touch | Every control is at least 44 by 44 pixels, except links inside a sentence | Tested |

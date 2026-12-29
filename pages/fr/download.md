@@ -6,20 +6,28 @@ lead: Les polices Beonux sont gratuites. Utilisez-les chez vous, au travail et d
 ---
 ## Obtenir les fichiers
 
-| Police | Fichier web |
-| --- | --- |
-| Beonux Display | [Romain](/fonts/beonux-display.woff2) · [Italique](/fonts/beonux-display-italic.woff2) |
-| Beonux Sans | [Romain](/fonts/beonux-sans.woff2) · [Italique](/fonts/beonux-sans-italic.woff2) |
-| Beonux Sans Caption | [Romain](/fonts/beonux-sans-caption.woff2) · [Italique](/fonts/beonux-sans-caption-italic.woff2) |
-| Beonux Sans Compact | [Romain](/fonts/beonux-sans-compact.woff2) · [Italique](/fonts/beonux-sans-compact-italic.woff2) |
-| Beonux Serif | [Romain](/fonts/beonux-serif.woff2) · [Italique](/fonts/beonux-serif-italic.woff2) |
-| Beonux Serif Display | [Romain](/fonts/beonux-serif-display.woff2) · [Italique](/fonts/beonux-serif-display-italic.woff2) |
-| Beonux Sans Mono | [Light](/fonts/beonux-sans-mono-light.woff2) · [Regular](/fonts/beonux-sans-mono.woff2) · [Medium](/fonts/beonux-sans-mono-medium.woff2) · [Semibold](/fonts/beonux-sans-mono-semibold.woff2) · [Bold](/fonts/beonux-sans-mono-bold.woff2) · [Heavy](/fonts/beonux-sans-mono-heavy.woff2) |
-| Beonux Sans Mono, italique | [Light](/fonts/beonux-sans-mono-light-italic.woff2) · [Regular](/fonts/beonux-sans-mono-italic.woff2) · [Medium](/fonts/beonux-sans-mono-medium-italic.woff2) · [Semibold](/fonts/beonux-sans-mono-semibold-italic.woff2) · [Bold](/fonts/beonux-sans-mono-bold-italic.woff2) · [Heavy](/fonts/beonux-sans-mono-heavy-italic.woff2) |
+<p><a class="btn btn-primary" href="/fonts/beonux-fonts.zip">Télécharger toutes les polices</a></p>
 
-Pour votre ordinateur, prenez les fichiers TrueType dans le [dépôt des polices](https://github.com/beonux/beonux-fonts). La famille n’est pas terminée. Vous y trouverez les fichiers déjà prêts.
+**Pour votre ordinateur :** le bouton donne un ZIP de 7 Mo. Ouvrez-le, ouvrez une police et choisissez Installer.
+
+**Pour un site :** prenez dans le tableau les fichiers qu’il vous faut. Ils sont en WOFF2.
+
+| Police | Pour votre ordinateur | Pour un site |
+| --- | --- | --- |
+| Beonux Display | [Romain](/fonts/ttf/beonux-display.ttf) [Italique](/fonts/ttf/beonux-display-italic.ttf) | [Romain](/fonts/beonux-display.woff2) [Italique](/fonts/beonux-display-italic.woff2) |
+| Beonux Sans | [Romain](/fonts/ttf/beonux-sans.ttf) [Italique](/fonts/ttf/beonux-sans-italic.ttf) | [Romain](/fonts/beonux-sans.woff2) [Italique](/fonts/beonux-sans-italic.woff2) |
+| Beonux Sans Caption | [Romain](/fonts/ttf/beonux-sans-caption.ttf) [Italique](/fonts/ttf/beonux-sans-caption-italic.ttf) | [Romain](/fonts/beonux-sans-caption.woff2) [Italique](/fonts/beonux-sans-caption-italic.woff2) |
+| Beonux Sans Compact | [Romain](/fonts/ttf/beonux-sans-compact.ttf) [Italique](/fonts/ttf/beonux-sans-compact-italic.ttf) | [Romain](/fonts/beonux-sans-compact.woff2) [Italique](/fonts/beonux-sans-compact-italic.woff2) |
+| Beonux Serif | [Romain](/fonts/ttf/beonux-serif.ttf) [Italique](/fonts/ttf/beonux-serif-italic.ttf) | [Romain](/fonts/beonux-serif.woff2) [Italique](/fonts/beonux-serif-italic.woff2) |
+| Beonux Serif Display | [Romain](/fonts/ttf/beonux-serif-display.ttf) [Italique](/fonts/ttf/beonux-serif-display-italic.ttf) | [Romain](/fonts/beonux-serif-display.woff2) [Italique](/fonts/beonux-serif-display-italic.woff2) |
+| Beonux Sans Mono | [Light](/fonts/ttf/BeonuxSansMono-Light.ttf) [Regular](/fonts/ttf/BeonuxSansMono-Regular.ttf) [Medium](/fonts/ttf/BeonuxSansMono-Medium.ttf) [Semibold](/fonts/ttf/BeonuxSansMono-Semibold.ttf) [Bold](/fonts/ttf/BeonuxSansMono-Bold.ttf) [Heavy](/fonts/ttf/BeonuxSansMono-Heavy.ttf) | [Light](/fonts/beonux-sans-mono-light.woff2) [Regular](/fonts/beonux-sans-mono.woff2) [Medium](/fonts/beonux-sans-mono-medium.woff2) [Semibold](/fonts/beonux-sans-mono-semibold.woff2) [Bold](/fonts/beonux-sans-mono-bold.woff2) [Heavy](/fonts/beonux-sans-mono-heavy.woff2) |
+| Beonux Sans Mono, italique | [Light](/fonts/ttf/BeonuxSansMono-LightItalic.ttf) [Regular](/fonts/ttf/BeonuxSansMono-Italic.ttf) [Medium](/fonts/ttf/BeonuxSansMono-MediumItalic.ttf) [Semibold](/fonts/ttf/BeonuxSansMono-SemiboldItalic.ttf) [Bold](/fonts/ttf/BeonuxSansMono-BoldItalic.ttf) [Heavy](/fonts/ttf/BeonuxSansMono-HeavyItalic.ttf) | [Light](/fonts/beonux-sans-mono-light-italic.woff2) [Regular](/fonts/beonux-sans-mono-italic.woff2) [Medium](/fonts/beonux-sans-mono-medium-italic.woff2) [Semibold](/fonts/beonux-sans-mono-semibold-italic.woff2) [Bold](/fonts/beonux-sans-mono-bold-italic.woff2) [Heavy](/fonts/beonux-sans-mono-heavy-italic.woff2) |
 
 Sur Beonux, il n’y a rien à installer.
+
+## Les polices des autres écritures
+
+170 autres polices couvrent d’autres écritures et symboles, de l’arabe au japonais. Elles sont prêtes, mais ne sont pas dans le ZIP : ensemble, elles pèsent 97 Mo. Prenez celles qu’il vous faut dans le [dépôt des polices](https://github.com/beonux/beonux-fonts), dossier `fonts/beonux-sans-languages`.
 
 ## Ce que vous pouvez faire
 

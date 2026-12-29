@@ -1,14 +1,16 @@
-title: Typographie | Beonux
+title: Des polices libres pour lire à l’écran | Beonux
 description: La typographie de Beonux. Choisir une taille lisible, montrer l’essentiel, utiliser les polices Beonux et laisser chacun régler la taille du texte.
 crumb: Typographie
-headline: Typographie
+headline: Des polices libres pour lire à l’écran
 lead: Beonux est un bureau Linux. Ses polices sont gratuites, y compris pour vos projets. Ce guide vous aide à rendre un texte facile à lire.
 ---
 ## Un texte facile à lire
 
-**Partez de 13 px.** C’est la taille du texte normal sur le bureau Beonux. Gardez 11 px pour les petites étiquettes.
+**Dans une application de bureau, partez de 13 px.** C’est la taille du texte normal sur le bureau Beonux. Gardez 11 px pour les petites étiquettes.
 
-| Texte | Taille |
+**Sur un site, partez de 1rem.** C’est le plus souvent 16 px, et cette taille suit le réglage du navigateur.
+
+| Texte sur le bureau | Taille |
 | --- | --- |
 | Texte normal | 13 px |
 | Plus petite étiquette | 11 px |

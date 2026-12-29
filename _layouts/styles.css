@@ -1,17 +1,29 @@
-@font-face {
-  font-family: "Beonux Sans";
-  src: url("/fonts/beonux-sans.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Beonux Sans";
-  src: url("/fonts/beonux-sans-italic.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
+/* The small file comes first and has Latin from Regular to Heavy. The full file comes only for another weight or another letter.
+   tools/small_fonts.py makes the small ones, for the same characters. */
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans.woff2") format("woff2"); font-weight: 100 399; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans.woff2") format("woff2"); font-weight: 801 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-latin.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; unicode-range: U+0-FF, U+152-153, U+178, U+1C5, U+300-36F, U+1E8A-1E8D, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325; }
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-italic.woff2") format("woff2"); font-weight: 100 399; font-style: italic; font-display: swap; }
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-italic.woff2") format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-italic.woff2") format("woff2"); font-weight: 801 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-italic-latin.woff2") format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; unicode-range: U+0-FF, U+152-153, U+178, U+1C5, U+300-36F, U+1E8A-1E8D, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325; }
+@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption.woff2") format("woff2"); font-weight: 100 399; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption.woff2") format("woff2"); font-weight: 801 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption-latin.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; unicode-range: U+0-FF, U+152-153, U+178, U+1C5, U+300-36F, U+1E8A-1E8D, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325; }
+@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact.woff2") format("woff2"); font-weight: 100 399; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact.woff2") format("woff2"); font-weight: 801 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact-latin.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; unicode-range: U+0-FF, U+152-153, U+178, U+1C5, U+300-36F, U+1E8A-1E8D, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325; }
+@font-face { font-family: "Beonux Display"; src: url("/fonts/beonux-display.woff2") format("woff2"); font-weight: 100 399; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Display"; src: url("/fonts/beonux-display.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Display"; src: url("/fonts/beonux-display.woff2") format("woff2"); font-weight: 801 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Display"; src: url("/fonts/beonux-display-latin.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; unicode-range: U+0-FF, U+152-153, U+178, U+1C5, U+300-36F, U+1E8A-1E8D, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325; }
+/* Until our fonts arrive: a font of the computer, set as wide as ours, so that lines do not break anew. */
+@font-face { font-family: "Beonux Sans Stand-in"; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Liberation Sans"); font-weight: 100 500; size-adjust: 106%; }
+@font-face { font-family: "Beonux Sans Stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold"); font-weight: 600 900; size-adjust: 100%; }
+@font-face { font-family: "Beonux Display Stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold"); font-weight: 100 900; size-adjust: 95%; }
 
 /* Docs: one documentation template for API reference, library guides and
  * app manuals, for SSG.
@@ -192,7 +204,7 @@ body::before {
   --gutter: clamp(var(--space-s), 3vw, var(--space-m));
   /* Skeletonic's system stacks: SF Pro on Apple devices, the platform UI
    * face elsewhere. Nothing is downloaded. */
-  --sans: "Beonux Sans", -apple-system, system-ui, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sans: "Beonux Sans", "Beonux Sans Stand-in", -apple-system, system-ui, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "Beonux Sans Mono", ui-monospace, monospace;
   --r: var(--space-2xs);
   --tile: var(--space-m);
@@ -878,6 +890,10 @@ kbd {
 }
 .prose th { color: var(--ink); font-weight: 600; border-bottom-color: var(--line); }
 .prose td { color: var(--ink-soft); }
+/* A link in a table is alone, so it is as large as a finger. */
+.prose td:has(a) { padding-block: 0; }
+.prose td a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-inline-end: var(--space-2xs); }
+.prose tr:has(td a) td { vertical-align: baseline; }
 .ssg-table-scroll, [tabindex]:not([tabindex="-1"]) { scroll-margin-top: calc(var(--masthead-h) + var(--space-s)); }
 .prose .tabs > *, .prose .tab-panel > *, .prose .code-wrap > *, .prose .callout > * { margin-top: 0; }
 .prose .callout > * + * { margin-top: var(--space-3xs); }
@@ -1528,6 +1544,7 @@ body { font-size: 1.0625rem; line-height: 1.75rem; }
 
 @font-face { font-family: "Beonux Sans Mono"; src: url("/fonts/beonux-sans-mono-light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: "Beonux Sans Mono"; src: url("/fonts/beonux-sans-mono.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Beonux Sans Mono"; src: url("/fonts/beonux-sans-mono-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0-FF, U+152-153, U+178, U+1C5, U+300-36F, U+1E8A-1E8D, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325; }
 @font-face { font-family: "Beonux Sans Mono"; src: url("/fonts/beonux-sans-mono-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Beonux Sans Mono"; src: url("/fonts/beonux-sans-mono-semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Beonux Sans Mono"; src: url("/fonts/beonux-sans-mono-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
@@ -1545,22 +1562,23 @@ body { font-size: 1.0625rem; line-height: 1.75rem; }
 
 body { font-optical-sizing: auto; }
 
-@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
 
 @font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption-italic.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
 
-@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
 
 @font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact-italic.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
 main figcaption { font-family: "Beonux Sans Caption", var(--sans); }
 
 /* ---------- typography specimens ---------- */
-@font-face { font-family: "Beonux Display"; src: url("/fonts/beonux-display.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Beonux Display"; src: url("/fonts/beonux-display-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
-:root { --display: "Beonux Display", "Beonux Sans", system-ui, sans-serif; font-optical-sizing: auto; }
+:root { --display: "Beonux Display", "Beonux Display Stand-in", "Beonux Sans", system-ui, sans-serif; font-optical-sizing: auto; }
 .f-display, #main h1.hero-h, #main h1.doc-h { font-family: var(--display); }
-.f-sans { font-family: "Beonux Sans"; } .f-caption { font-family: "Beonux Sans Caption"; } .f-compact { font-family: "Beonux Sans Compact"; } .f-mono { font-family: "Beonux Sans Mono"; } .f-serif { font-family: "Beonux Serif"; } .f-serif-display { font-family: "Beonux Serif Display"; }
+.f-sans { font-family: var(--sans); } .f-caption { font-family: "Beonux Sans Caption"; } .f-compact { font-family: "Beonux Sans Compact"; } .f-mono { font-family: "Beonux Sans Mono"; } .f-serif { font-family: "Beonux Serif"; } .f-serif-display { font-family: "Beonux Serif Display"; }
 .type-hero { display: flex; align-items: baseline; justify-content: center; gap: 0.382em; margin-top: var(--space-m); padding: var(--space-l) var(--space-m); border-radius: var(--space-m); background: var(--accent-soft); color: var(--on-accent-soft); font: 600 clamp(6rem, 18vw, 13rem)/1 var(--display); }
+/* The home page starts with what most people came for. */
+.home-actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-m); }
+.btn-line { border-color: var(--line); color: var(--ink); }
+.btn-line:hover { background: var(--surface); }
 .type-hero-x { color: var(--accent); }
 .prose .specimen { margin-top: var(--space-m); padding: var(--space-m); border: 1px solid var(--hair); border-radius: var(--space-s); background: var(--surface); }
 .prose .specimen p { max-width: none; margin: 0; color: var(--ink); overflow-wrap: anywhere; }

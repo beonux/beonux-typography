@@ -11,3 +11,8 @@
 - Make the last link of every page large enough for a finger.
 - Write the README in the form that all Beonux repositories share, with the list of them.
 - Show the folded parts closed from the start on a phone, so that the page no longer jumps while it loads.
+- Offer the fonts for a computer as TrueType files and in one ZIP, each with its licence.
+- Start with what people come for: a title that says what it is, and buttons to try and to download the fonts.
+- Load a small file with Latin letters first. A text page now loads about 140 KB of fonts instead of about 700 KB.
+- Until a font arrives, use one of the computer that is as wide, so that lines stay where they are.
+- Make links in tables large enough for a finger.

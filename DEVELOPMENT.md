@@ -18,8 +18,11 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 2. `tools/build_search.py` writes the search index and the Markdown copies.
 3. `ssg` builds `public/`.
 4. `tools/finish.py` gives each page one address, writes `sitemap.xml` and sets the no-break spaces of French.
-5. `tools/check.py` checks what came out.
-6. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.
+5. `tools/pack.py` puts the TrueType files and their licences into `beonux-fonts.zip`.
+6. `tools/check.py` checks what came out.
+7. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.
+
+`tools/small_fonts.py` makes the files that end in `-latin.woff2`. Run it after you copy new fonts, and commit what it writes: `uv run --no-project --with fonttools --with brotli python tools/small_fonts.py`.
 
 `tools/coverage.py` is the same file as in beonux-fonts.
 

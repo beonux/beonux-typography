@@ -79,6 +79,8 @@ class Scripts(unittest.TestCase):
         """Write into the search field, and wait until its panel speaks of these words."""
         self.run_js("document.querySelector('#find-q').focus()")
         self.until("window.DocsFind")
+        # Without the line of the search before, or the wait below would end at once.
+        self.run_js("document.querySelector('.find-status')?.remove()")
         self.run_js(f"(i => {{ i.value = {json.dumps(words)}; i.dispatchEvent(new Event('input')) }})(document.querySelector('#find-q'))")
         self.until("!/Loading/.test(document.querySelector('.find-status')?.textContent ?? 'Loading')")
 
@@ -279,6 +281,7 @@ class Scripts(unittest.TestCase):
         self.key("Escape")
         self.assertEqual(self.run_js("[document.querySelector('#find-q').value, document.activeElement.tagName]"), ["", "BODY"])
         self.search("big font")
+        self.assertFalse(self.run_js("document.querySelector('#find-panel').hidden"))
         self.run_js("document.querySelector('h1').dispatchEvent(new PointerEvent('pointerdown', {bubbles: true}))")
         self.assertTrue(self.run_js("document.querySelector('#find-panel').hidden"))
         Site.stay = True
@@ -347,10 +350,10 @@ class Scripts(unittest.TestCase):
         self.chrome.call("Network.setCacheDisabled", cacheDisabled=True)
         Site.slow_fonts = 0.4
         for page in ("/", "/fr/"):
-            for width in (360, 390, 412):
+            for width in (320, 360, 390, 412):
                 with self.subTest(page, width=width):
                     self.chrome.open(page, width, first=watch)
-                    self.until("document.fonts.ready.then(() => document.fonts.check('600 96px \"Beonux Display\"'))")
+                    self.until("document.fonts.ready.then(() => [...document.fonts].some(f => /^\"?Beonux Display\"?$/.test(f.family) && f.status === 'loaded'))")
                     # Two pictures later the browser has said what moved.
                     self.run_js("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 100))))")
                     self.assertLess(self.run_js("moved"), 0.05)
@@ -361,7 +364,8 @@ class Scripts(unittest.TestCase):
         """At least 44 by 44, except links inside a sentence, on a phone and on a wide screen."""
         small = f"""[...document.querySelectorAll('a, button, input, select, summary, [role=textbox]')].filter({SEEN}).filter(e => {{
             const r = e.getBoundingClientRect(), said = e.closest('p, li, td, dd, h1, h2, h3');
-            const inside = e.tagName === 'A' && getComputedStyle(e).display === 'inline' && said && said.textContent.trim() !== e.textContent.trim();
+            const words = said && [...said.querySelectorAll('a')].reduce((text, link) => text.replace(link.textContent, ''), said.textContent);
+            const inside = e.tagName === 'A' && getComputedStyle(e).display === 'inline' && /\\p{{L}}/u.test(words ?? '');
             return !inside && !e.closest('.skip-link') && (r.width < 43.5 || r.height < 43.5) }}).map(e => `${{e.tagName}} ${{e.className}} "${{e.textContent.trim().slice(0, 30)}}" ${{Math.round(e.getBoundingClientRect().width)}}x${{Math.round(e.getBoundingClientRect().height)}}`)"""
         for path in sorted((ROOT / "public").rglob("index.html")):
             for width in (390, 1280):

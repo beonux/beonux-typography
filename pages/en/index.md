@@ -1,14 +1,16 @@
-title: Typography | Beonux
+title: Free fonts, made for reading on screen | Beonux
 description: How Beonux uses type. Pick a readable size, show what matters first, use the Beonux fonts, and let people choose the text size they need.
 crumb: Typography
-headline: Typography
+headline: Free fonts, made for reading on screen
 lead: Beonux is a Linux desktop. Its fonts are free to use in your own work. This guide helps you make text easy to read.
 ---
 ## Keep text easy to read
 
-**Start at 13 px.** It is the size of normal text on the Beonux desktop. Use 11 px only for short labels.
+**In a desktop app, start at 13 px.** It is the size of normal text on the Beonux desktop. Use 11 px only for short labels.
 
-| Text | Size |
+**On a website, start at 1rem.** That is usually 16 px, and it follows the size a reader has set in the browser.
+
+| Text on the desktop | Size |
 | --- | --- |
 | Normal text | 13 px |
 | Smallest label | 11 px |

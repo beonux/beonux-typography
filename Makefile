@@ -9,6 +9,7 @@ build:
 	@cp -a assets/docs-search.js assets/type-try.js assets/search-en.json assets/search-fr.json assets/marks public/assets/
 	@cp -a assets/_root/. public/
 	@python3 tools/finish.py
+	@python3 tools/pack.py
 
 # Fails while a finished font is missing, so an unfinished page cannot go online.
 check: build

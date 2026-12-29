@@ -4,10 +4,12 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
 import shutil
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -164,6 +166,67 @@ class Search(SmallSite):
     def test_likeness_does_not_depend_on_the_order(self):
         one, two = {"a": 0.6, "b": 0.8}, {"a": 1.0}
         self.assertEqual(self.search.cosine(one, two), self.search.cosine(two, one))
+
+
+class Pack(Case):
+    def fonts(self, *names):
+        for name in names:
+            self.write(f"public/fonts/ttf/{name}", name)
+        for licence in ("Sans", "Sans-Mono", "Serif"):
+            self.write(f"public/fonts/OFL-Beonux-{licence}.txt", licence)
+
+    def test_every_font_is_in_the_zip_with_its_licence(self):
+        self.fonts("beonux-display.ttf", "beonux-sans.ttf", "BeonuxSansMono-Bold.ttf", "beonux-serif.ttf")
+        self.assertEqual(start("pack", self.root), (0, ""))
+        pack = self.root / "public/fonts/beonux-fonts.zip"
+        first = pack.read_bytes()
+        with zipfile.ZipFile(pack) as held:
+            names = {n.removeprefix("Beonux Fonts/") for n in held.namelist()}
+            mono = held.read("Beonux Fonts/Beonux Sans Mono/OFL.txt")
+        self.assertEqual(mono, b"Sans-Mono")
+        self.assertEqual(names, {
+            "README.txt", "Beonux Display/beonux-display.ttf", "Beonux Display/OFL.txt", "Beonux Sans/beonux-sans.ttf", "Beonux Sans/OFL.txt",
+            "Beonux Sans Mono/BeonuxSansMono-Bold.ttf", "Beonux Sans Mono/OFL.txt", "Beonux Serif/beonux-serif.ttf", "Beonux Serif/OFL.txt"})
+        start("pack", self.root)
+        self.assertEqual(pack.read_bytes(), first)
+
+    def test_a_missing_font_stops_the_build(self):
+        self.fonts("beonux-display.ttf")
+        with self.assertRaisesRegex(SystemExit, "no font files for Beonux Sans"):
+            load("pack", self.root).main()
+
+
+class SmallFonts(Case):
+    """fontTools is not on every computer, so a stand-in of it says what it was asked for."""
+
+    def setUp(self):
+        super().setUp()
+        self.tools = mock.MagicMock()
+        parts = {"fontTools": self.tools, "fontTools.ttLib": self.tools.ttLib, "fontTools.varLib": self.tools.varLib, "fontTools.varLib.instancer": self.tools.instancer}
+        with mock.patch.dict(sys.modules, parts):
+            self.small = load("small_fonts", self.root)
+
+    def test_the_style_sheet_names_the_same_characters(self):
+        css = (ROOT / "_layouts/styles.css").read_text(encoding="utf-8")
+        said = set(re.findall(r"unicode-range: ([^;]+);", css))
+        self.assertEqual(len(said), 1)
+        named = set()
+        for part in said.pop().split(", "):
+            first, _, last = part.removeprefix("U+").partition("-")
+            named |= set(range(int(first, 16), int(last or first, 16) + 1))
+        self.assertEqual(named, set(self.small.characters()))
+        for name in self.small.NAMES:
+            self.assertIn(f"/fonts/{name}-latin.woff2", css)
+            self.assertTrue((ROOT / f"assets/_root/fonts/{name}-latin.woff2").is_file(), name)
+
+    def test_only_a_font_with_weights_is_cut_to_some(self):
+        self.tools.ttLib.TTFont.return_value.__contains__.side_effect = [True] + [False] * 5
+        self.tools.subset.Options.return_value.layout_features = ["kern"]
+        self.small.main()
+        self.tools.instancer.instantiateVariableFont.assert_called_once_with(self.tools.ttLib.TTFont.return_value, {"wght": (400, 800)})
+        self.assertEqual(self.tools.subset.Options.return_value.layout_features[-1], "tnum")
+        saved = self.tools.ttLib.TTFont.return_value.save.call_args.args[0]
+        self.assertEqual(saved.name, "beonux-sans-mono-latin.woff2")
 
 
 class Check(Case):

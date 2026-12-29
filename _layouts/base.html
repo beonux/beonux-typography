@@ -37,6 +37,8 @@
 
     {{#if robots}}<meta name="robots" content="{{robots}}" />{{/if}}
     <link rel="canonical" href="{{permalink}}" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/beonux-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/beonux-display-latin.woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="{{base_path}}assets/marks/docs-favicon.svg" />
     {{#if md_url}}<link rel="alternate" type="text/markdown" href="{{md_url}}" />{{/if}}
     <link rel="describedby" type="text/plain" href="{{base_path}}llms.txt" />
