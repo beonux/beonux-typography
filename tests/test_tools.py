@@ -203,8 +203,10 @@ class SmallFonts(Case):
         super().setUp()
         self.tools = mock.MagicMock()
         parts = {"fontTools": self.tools, "fontTools.ttLib": self.tools.ttLib, "fontTools.varLib": self.tools.varLib, "fontTools.varLib.instancer": self.tools.instancer}
-        with mock.patch.dict(sys.modules, parts):
-            self.small = load("small_fonts", self.root)
+        held = mock.patch.dict(sys.modules, parts)
+        held.start()
+        self.addCleanup(held.stop)
+        self.small = load("small_fonts", self.root)
 
     def test_the_style_sheet_names_the_same_characters(self):
         css = (ROOT / "_layouts/styles.css").read_text(encoding="utf-8")
@@ -222,7 +224,7 @@ class SmallFonts(Case):
     def test_only_a_font_with_weights_is_cut_to_some(self):
         self.tools.ttLib.TTFont.return_value.__contains__.side_effect = [True] + [False] * 5
         self.tools.subset.Options.return_value.layout_features = ["kern"]
-        self.small.main()
+        self.assertEqual(start("small_fonts", self.root), (0, ""))
         self.tools.instancer.instantiateVariableFont.assert_called_once_with(self.tools.ttLib.TTFont.return_value, {"wght": (400, 800)})
         self.assertEqual(self.tools.subset.Options.return_value.layout_features[-1], "tnum")
         saved = self.tools.ttLib.TTFont.return_value.save.call_args.args[0]
