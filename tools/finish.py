@@ -30,9 +30,21 @@ def french(page):
     return "".join(parts)
 
 
+def name_tables(page, word):
+    """The generator names every table the same, in English. Name each one after the heading above it."""
+    parts, heading = re.split(r'(<h[12]\b.*?</h[12]>|aria-label="Table, scrollable horizontally")', page, flags=re.S), ""
+    for i in range(1, len(parts), 2):
+        if parts[i].startswith("<h"):
+            heading = " ".join(re.sub(r"<[^>]*>", "", parts[i]).split()).replace('"', "&quot;")
+        else:
+            parts[i] = f'aria-label="{word}{heading}"'
+    return "".join(parts)
+
+
 def main():
     for page in PUBLIC.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
+        text = name_tables(text, "Tableau : " if "fr" in page.relative_to(PUBLIC).parts else "Table: ")
         text = re.sub(rf'(href="{SITE}/[^"]*?)index\.html"', r'\1"', text)
         page.write_text(french(text) if "fr" in page.relative_to(PUBLIC).parts else text, encoding="utf-8")
     for old in PUBLIC.glob("*sitemap*.xml"):

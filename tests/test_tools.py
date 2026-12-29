@@ -292,6 +292,16 @@ class Check(Case):
         self.assertIn('<h1>Oui_: «_72_000_» de 13_px_!</h1><p title="a : b">c</p><code>d : 1 000</code>', (self.root / "public/fr/index.html").read_text(encoding="utf-8").replace("\u00a0", "_"))
         self.assertNotIn("\u00a0", (self.root / "public/index.html").read_text(encoding="utf-8"))
 
+    def test_a_table_is_named_after_its_heading(self):
+        table = '<div role="region" aria-label="Table, scrollable horizontally"></div>'
+        self.both(f'<h1>One "big" <b>name</b></h1>{table}<h2 id="s">Sizes</h2><p>a</p>{table}')
+        self.assertEqual(self.run_check()[0], 0)
+        for path, word in (("public/index.html", "Table: "), ("public/fr/index.html", "Tableau : ")):
+            text = (self.root / path).read_text(encoding="utf-8")
+            self.assertIn(f'aria-label="{word}One &quot;big&quot; name"', text)
+            self.assertIn(f'aria-label="{word}Sizes"', text)
+            self.assertNotIn("scrollable", text)
+
     def test_long_title_and_short_description(self):
         self.page("index.html", title="T" * 61, about="Short")
         self.page("fr/index.html")

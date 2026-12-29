@@ -15,4 +15,4 @@
 - Start with what people come for: a title that says what it is, and buttons to try and to download the fonts.
 - Load a small file with Latin letters first. A text page now loads about 140 KB of fonts instead of about 700 KB.
 - Until a font arrives, use one of the computer that is as wide, so that lines stay where they are.
-- Make links in tables large enough for a finger.
+- Make links in tables large enough for a finger, and name each table after its heading, in the language of the page.
