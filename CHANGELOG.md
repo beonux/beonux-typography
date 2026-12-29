@@ -16,3 +16,4 @@
 - Load a small file with Latin letters first. A text page now loads about 140 KB of fonts instead of about 700 KB.
 - Until a font arrives, use one of the computer that is as wide, so that lines stay where they are.
 - Make links in tables large enough for a finger, and name each table after its heading, in the language of the page.
+- Open with the banner that beonux.com, the wiki and the press room share: the headline, two buttons, and the laptop with its display.

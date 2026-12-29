@@ -1,11 +1,23 @@
 {{#extends "base"}}
 {{#block "main"}}
+{{#if is_home}}<section class="hero" aria-labelledby="hero-h">
+  <div class="lu-wide hero-in">
+    <p class="eyebrow">{{home_eyebrow}}</p>
+    <h1 id="hero-h" class="hero-h">{{headline}}</h1>
+    <p class="hero-lead">{{lead}}</p>
+    <p class="hero-actions">
+      <a class="btn btn-primary" href="{{locale_path}}family/#{{anchor_try}}">{{label_try_fonts}}</a>
+      <a class="more" href="{{locale_path}}download/">{{label_download_fonts}}</a>
+    </p>
+    {{> partials/machines}}
+    <p class="hero-meta">{{home_meta}}</p>
+  </div>
+</section>{{/if}}
 <div class="lu-wide doc-shell">
   <article class="doc-main">
     <p class="doc-kind">{{group_label}}</p>
-    <h1 class="doc-h">{{headline}}</h1>
-    <p class="doc-lead">{{lead}}</p>
-    {{#if is_home}}<p class="home-actions"><a class="btn btn-primary" href="{{locale_path}}family/#{{anchor_try}}">{{label_try_fonts}}</a> <a class="btn btn-line" href="{{locale_path}}download/">{{label_download}}</a></p>{{/if}}
+    {{#if is_home}}{{else}}<h1 class="doc-h">{{headline}}</h1>
+    <p class="doc-lead">{{lead}}</p>{{/if}}
     <p class="doc-actions">
       <button class="chip" type="button" data-copy-md="{{md_url}}" title="{{label_copy_page_title}}">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 8.5L17.5 8.5C18.6 8.5 19.5 9.4 19.5 10.5L19.5 18.5C19.5 19.6 18.6 20.5 17.5 20.5L10.5 20.5C9.4 20.5 8.5 19.6 8.5 18.5L8.5 10.5C8.5 9.4 9.4 8.5 10.5 8.5Z"/><path d="M15.5 8.5L15.5 5.5C15.5 4.4 14.6 3.5 13.5 3.5L6.5 3.5C5.4 3.5 4.5 4.4 4.5 5.5L4.5 13.5C4.5 14.6 5.4 15.5 6.5 15.5L8.5 15.5"/></svg>{{label_copy_page}}</button>
@@ -21,8 +33,6 @@
         {{!toc_html}}
       </ul>
     </details>
-
-    {{#if is_home}}<div class="type-hero" aria-hidden="true"><span class="type-hero-aa">Aa</span><span class="type-hero-x">x</span></div>{{/if}}
 
     <div class="prose">
       {{!content}}

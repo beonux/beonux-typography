@@ -36,20 +36,27 @@ INDEX = {
 }
 
 
+def as_written(name):
+    """A page of the site that loads the scripts as they are written, so that each line counts."""
+    page = (ROOT / f"public/{name}index.html").read_text(encoding="utf-8")
+    page = re.sub(r'<script src="/(?:assets/)?([a-z-]+)\.\w+\.js"( defer)?[^>]*>', r'<script src="/\1.js"\2>', page)
+    return re.sub(r"/assets/docs-search\.\w+\.js", "/docs-search.js", page)
+
+
 class Scripts(unittest.TestCase):
     """Every test opens a page and does what a reader would do."""
 
     @classmethod
     def setUpClass(cls):
-        page = (ROOT / "public/family/index.html").read_text(encoding="utf-8")
-        page = re.sub(r'<script src="/(?:assets/)?([a-z-]+)\.\w+\.js"( defer)?[^>]*>', r'<script src="/\1.js"\2>', page)
-        page = re.sub(r"/assets/docs-search\.\w+\.js", "/docs-search.js", page)
+        page = as_written("family/")
         page = page.replace("</article>", MORE + "</article>").replace("<head>", "<head>" + LINKS)
         small = page.replace("/assets/search-en.json", "/small.json")
         plain = '<!DOCTYPE html><html class="no-js"><body>{}<script src="/theme-init.js"></script><script src="/{}"></script></body></html>'
         tools = '<div class="masthead"></div><button id="mode-toggle"></button><i id="mode-state">System</i><details class="ap-lang"><summary>Language</summary></details><details class="ap-lang"></details>'
         Site.extra = {
             "/all/": (200, "text/html", page),
+            "/start/": (200, "text/html", as_written("")),
+            "/debut/": (200, "text/html", as_written("fr/")),
             "/small/": (200, "text/html", small),
             "/broken/": (200, "text/html", page.replace("/assets/search-en.json", "/broken.json")),
             "/bare/": (200, "text/html", plain.format("", "main.js")),
@@ -189,6 +196,31 @@ class Scripts(unittest.TestCase):
         self.click("[data-copy-md]")
         self.until("performance.getEntriesByName(location.origin + '/gone.md').length > 0")
         self.run_js("new Promise(done => setTimeout(done, 200))")
+
+    # The opening
+
+    def test_the_opening_moves_and_can_be_paused(self):
+        """It moves while someone can see it, and stops for the button and out of sight."""
+        held = "document.querySelector('[data-stage]').classList.contains('paused')"
+        for page in ("/start/", "/debut/"):
+            with self.subTest(page):
+                self.chrome.open(page, first="HTMLMediaElement.prototype.play = () => Promise.reject(new Error('no film'))")
+                self.run_js("document.querySelector('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'})")
+                # Two pictures later the browser has said whether the opening is in sight.
+                self.run_js("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 100))))")
+                self.until(f"document.querySelector('.moving') && !{held}")
+                self.click(".motion-toggle")
+                self.assertEqual(self.run_js(f"[{held}, document.querySelector('.motion-toggle').ariaPressed]"), [True, "true"])
+                self.click(".motion-toggle")
+                self.assertFalse(self.run_js(held))
+                self.run_js("scrollTo({top: document.body.scrollHeight, behavior: 'instant'})")
+                self.until(held)
+
+    def test_the_opening_rests_for_someone_who_wants_less_motion(self):
+        self.chrome.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "reduce"}])
+        self.addCleanup(self.chrome.call, "Emulation.setEmulatedMedia", features=[])
+        self.chrome.open("/start/")
+        self.assertEqual(self.run_js("[!!document.querySelector('.moving'), document.querySelector('.motion-toggle').hidden]"), [False, True])
 
     # The languages
 
