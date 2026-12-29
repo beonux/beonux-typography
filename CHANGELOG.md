@@ -17,3 +17,4 @@
 - Until a font arrives, use one of the computer that is as wide, so that lines stay where they are.
 - Make links in tables large enough for a finger, and name each table after its heading, in the language of the page.
 - Open with the banner that beonux.com, the wiki and the press room share: the headline, two buttons, and the laptop with its display.
+- Use the lighter Periwinkle of the other sites on dark pages, `#ACB2FF`.
