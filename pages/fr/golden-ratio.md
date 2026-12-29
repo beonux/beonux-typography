@@ -2,7 +2,7 @@ title: Le nombre d’or dans nos lettres | Beonux Typographie
 description: Un nombre, environ 1,618, relie nos tailles de texte, les courbes des titres et l’ouverture du x. Ce qui le suit, ce qui ne le suit pas, et nos contrôles.
 crumb: Le nombre d’or
 headline: Le nombre d’or
-lead: Un seul nombre relie nos tailles, nos courbes et notre x. Nous ne faisons pas que le dire. Une preuve par ordinateur contrôle les polices finies.
+lead: Un seul nombre relie nos tailles, nos courbes et notre x. Nous ne faisons pas que le dire. Une preuve par ordinateur contrôle les fichiers de polices.
 ---
 ## Les tailles
 
@@ -41,6 +41,6 @@ Nous préférons vous le dire.
 
 ## Nos contrôles
 
-Nous mesurons les fichiers finis, pas nos dessins. Puis [Lean](https://lean-lang.org/), un programme qui vérifie des preuves, compare les courbes et le x à la règle. Il recommence à chaque changement.
+Nous mesurons les fichiers de polices, pas nos dessins. Puis [Lean](https://lean-lang.org/), un programme qui vérifie des preuves, compare les courbes et le x à la règle. Il recommence à chaque changement.
 
 Les mesures et la preuve sont ouvertes. Vous pouvez les lancer vous-même depuis le [dépôt des polices](https://github.com/beonux/beonux-fonts).

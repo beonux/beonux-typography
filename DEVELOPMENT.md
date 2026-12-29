@@ -1,0 +1,35 @@
+# Development (beonux-typography)
+
+You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the Lean toolchain named in `proofs/lean-toolchain`.
+
+| Command | What it does |
+| --- | --- |
+| `make preview` | Builds the site and serves it on http://127.0.0.1:8790/. |
+| `make check` | Builds the site and checks links, fonts, headings, both languages and the Lean facts. |
+| `make test` | Tests the programs in `tools/`. |
+| `make coverage` | Fails if a line of a Python program in `tools/` never runs in a test. |
+| `make scripts` | Uses the built site in Chrome, with keys and with a finger. Fails if a part of a script never runs. |
+| `make bench` | Measures the scripts in Chrome and each step of the build. |
+| `make prove` | Checks sizes, spaces and colours with Lean. |
+
+## How it fits together
+
+1. `tools/build_content.py` joins the pages with the shared labels and writes `content/`.
+2. `tools/build_search.py` writes the search index and the Markdown copies.
+3. `ssg` builds `public/`.
+4. `tools/finish.py` gives each page one address, writes `sitemap.xml` and sets the no-break spaces of French.
+5. `tools/pack.py` puts the TrueType files and their licences into `beonux-fonts.zip`.
+6. `tools/check.py` checks what came out.
+7. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.
+
+`tools/small_fonts.py` makes the files that end in `-latin.woff2`. Run it after you copy new fonts, and commit what it writes: `uv run --no-project --with fonttools --with brotli python tools/small_fonts.py`.
+
+`tools/coverage.py` is the same file as in beonux-fonts.
+
+`tests/chrome.py` gives Chrome its orders over two pipes, so no package is needed. The tests load the scripts as they are written, because the site serves them in a small form where a fault has no line. They also open every finished page on a phone and on a wide screen: nothing may complain, no page may be wider than its window, and every control must be at least 44 by 44 pixels, except a link inside a sentence.
+
+## What Lean does not check
+
+A faint picture lies behind every page. Lean does not see it, but checks the text against the worst picture there could be: all black in light, all white in dark. Lean does not check how a browser places the text.
+
+See `AGENTS.md` for repository rules and versioning (`0.0.1` increments).

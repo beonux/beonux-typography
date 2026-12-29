@@ -1,14 +1,16 @@
-title: Typographie | Beonux
+title: Des polices libres pour lire à l’écran | Beonux
 description: La typographie de Beonux. Choisir une taille lisible, montrer l’essentiel, utiliser les polices Beonux et laisser chacun régler la taille du texte.
 crumb: Typographie
-headline: Typographie
-lead: Un bon texte se lit sans effort, montre l’essentiel d’abord et porte l’esprit de Beonux. Ce guide vous aide à réussir les trois.
+headline: Des polices libres pour lire à l’écran
+lead: Beonux est un bureau Linux. Ses polices sont gratuites, y compris pour vos projets. Ce guide vous aide à rendre un texte facile à lire.
 ---
 ## Un texte facile à lire
 
-**Partez de 13 px.** C’est la taille du texte normal sur le bureau Beonux. Gardez 11 px pour les petites étiquettes.
+**Dans une application de bureau, partez de 13 px.** C’est la taille du texte normal sur le bureau Beonux. Gardez 11 px pour les petites étiquettes.
 
-| Texte | Taille |
+**Sur un site, partez de 1rem.** C’est le plus souvent 16 px, et cette taille suit le réglage du navigateur.
+
+| Texte sur le bureau | Taille |
 | --- | --- |
 | Texte normal | 13 px |
 | Plus petite étiquette | 11 px |
@@ -46,9 +48,11 @@ lead: Un bon texte se lit sans effort, montre l’essentiel d’abord et porte l
 
 **Beonux Sans pour tout ce qui se lit.** Menus, boutons, réglages et textes longs l’utilisent.
 
+**Beonux Serif pour les longues lectures.** Elle convient à un article ou à un livre, et ses lignes s’accordent avec Beonux Sans.
+
 **Beonux Sans Mono pour le code.** Tous les caractères ont la même largeur : les colonnes restent droites.
 
-La [famille de polices](/fr/family/) les montre toutes. Les [styles de texte](/fr/text-styles/) disent quelle taille choisir.
+Vous les verrez toutes les trois sur [la page de la famille](/fr/family/). Les [styles de texte](/fr/text-styles/) disent quelle taille choisir.
 
 ## Apporter votre police
 
@@ -63,7 +67,7 @@ Gardez Beonux Sans pour les menus et les boutons : votre application sera chez e
 
 ## Laisser chacun choisir sa taille
 
-La taille du texte se règle dans Réglages système, sous Apparence. Votre application doit la suivre.
+La taille du texte se règle dans System Settings, sous Appearance. Aujourd’hui, elle change la barre, le lanceur et les panneaux, mais pas encore les applications. Préparez dès maintenant la vôtre à un texte plus grand.
 
 **Laissez le texte passer à la ligne.** Ne le coupez pas. Un texte peut être bien plus long dans une autre langue.
 
@@ -71,9 +75,9 @@ La taille du texte se règle dans Réglages système, sous Apparence. Votre appl
 
 **Agrandissez aussi les symboles.** Un petit symbole à côté d’un grand texte se voit mal.
 
-## Accueillir toutes les langues
+## Accueillir d’autres langues
 
-Beonux Sans dessine les lettres latines, grecques et cyrilliques. D’autres polices de la famille couvrent les autres écritures, de l’arabe au japonais. Beonux choisit la bonne pour vous.
+Beonux Sans dessine les lettres latines, grecques et cyrilliques. D’autres polices de la famille couvrent les autres écritures, de l’arabe au japonais. Beonux choisit la bonne pour vous. Quelques caractères rares [manquent encore](/fr/family/#autres-ecritures).
 
 <div class="specimen">
 <p class="f-sans s18 w5">À l’œuvre, déjà Noël</p>

@@ -57,6 +57,7 @@
     for (var i = 0; i < folds.length; i++) {
       var q = folds[i].classList.contains("doc-toc") ? mid : narrow;
       folds[i].open = !q.matches;
+      folds[i].classList.add("is-set");
     }
   }
   syncFolds();
@@ -111,10 +112,9 @@
   document.body.appendChild(live);
 
   function confirm(b, label) {
-    var was = b.textContent;
     b.textContent = labelCopied;
     live.textContent = labelCopied;
-    setTimeout(function () { b.textContent = label || was; live.textContent = ""; }, 2000);
+    setTimeout(function () { b.textContent = label; live.textContent = ""; }, 2000);
   }
   function copyButton(getText) {
     var b = document.createElement("button");

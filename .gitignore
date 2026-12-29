@@ -4,5 +4,6 @@ assets/search-*.json
 assets/_root/*.md
 assets/_root/*.txt
 assets/_root/fr/
+proofs/.lake/
 __pycache__/
 *.pyc
