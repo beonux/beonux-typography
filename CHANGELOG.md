@@ -3,6 +3,8 @@
 ## [0.0.1] - Unreleased
 
 - First version of the site: seven pages in English and French.
+- Open like beonux.com: header, title, button and computers have the same sizes and places on all four sites, so nothing jumps between them. A test holds the places at five window sizes.
+- Say it shorter: "Free fonts, easy to read." and "Des polices libres et lisibles."
 - Get ready for Cloudflare: a page for lost visitors in both languages, security headers, a security contact, and no empty copies of feeds and lists.
 - Publish with a workflow: a preview for a pull request, the live site from main only. The tool is wrangler 4.173.1, locked with every package it brings.
 - Refuse to go online while a picture is missing on cloudcdn.pro (`make live-pictures`).

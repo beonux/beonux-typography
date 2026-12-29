@@ -1,7 +1,7 @@
-title: Des polices libres pour lire à l’écran | Beonux
+title: Des polices libres et lisibles | Beonux
 description: La typographie de Beonux. Choisir une taille lisible, montrer l’essentiel, utiliser les polices Beonux et laisser chacun régler la taille du texte.
 crumb: Typographie
-headline: Des polices libres pour lire à l’écran
+headline: Des polices libres et lisibles.
 lead: Beonux est un bureau Linux. Ses polices sont gratuites, y compris pour vos projets. Ce guide vous aide à rendre un texte facile à lire.
 ---
 ## Un texte facile à lire

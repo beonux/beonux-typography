@@ -1,7 +1,7 @@
-title: Free fonts, made for reading on screen | Beonux
+title: Free fonts, easy to read | Beonux
 description: How Beonux uses type. Pick a readable size, show what matters first, use the Beonux fonts, and let people choose the text size they need.
 crumb: Typography
-headline: Free fonts, made for reading on screen
+headline: Free fonts, easy to read.
 lead: Beonux is a Linux desktop. Its fonts are free to use in your own work. This guide helps you make text easy to read.
 ---
 ## Keep text easy to read
