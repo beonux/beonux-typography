@@ -67,27 +67,27 @@ def darkPairs : List (Nat × Nat × Nat × Nat × Nat × Nat × Nat) := [
 , (169, 171, 195, 33, 33, 43, 70) -- ink-muted on picture
 , (169, 171, 195, 22, 22, 38, 70) -- ink-muted on surface
 , (169, 171, 195, 30, 31, 51, 70) -- ink-muted on surface-soft
-, (160, 166, 255, 13, 13, 24, 70) -- accent on bg
-, (160, 166, 255, 33, 33, 43, 70) -- accent on picture
-, (160, 166, 255, 22, 22, 38, 70) -- accent on surface
+, (172, 178, 255, 13, 13, 24, 70) -- accent on bg
+, (172, 178, 255, 33, 33, 43, 70) -- accent on picture
+, (172, 178, 255, 22, 22, 38, 70) -- accent on surface
 , (184, 189, 255, 13, 13, 24, 70) -- accent-hover on bg
 , (184, 189, 255, 33, 33, 43, 70) -- accent-hover on picture
 , (184, 189, 255, 22, 22, 38, 70) -- accent-hover on surface
-, (13, 13, 24, 160, 166, 255, 70) -- accent-ink on accent
+, (13, 13, 24, 172, 178, 255, 70) -- accent-ink on accent
 , (217, 220, 255, 36, 38, 64, 70) -- on-accent-soft on accent-soft
 , (255, 210, 122, 46, 36, 16, 70) -- warn-ink on warn-soft
 , (164, 166, 190, 22, 22, 38, 70) -- hl-comment on code-bg
 , (255, 181, 158, 22, 22, 38, 70) -- hl-string on code-bg
 , (143, 227, 181, 22, 22, 38, 70) -- hl-constant on code-bg
-, (156, 162, 255, 22, 22, 38, 70) -- hl-keyword on code-bg
+, (172, 178, 255, 22, 22, 38, 70) -- hl-keyword on code-bg
 , (156, 202, 255, 22, 22, 38, 70) -- hl-entity on code-bg
 , (208, 188, 255, 22, 22, 38, 70) -- hl-variable on code-bg
 , (103, 106, 138, 13, 13, 24, 30) -- line on bg
 , (103, 106, 138, 33, 33, 43, 30) -- line on picture
 , (103, 106, 138, 22, 22, 38, 30) -- line on surface
-, (156, 162, 255, 13, 13, 24, 30) -- focus on bg
-, (156, 162, 255, 33, 33, 43, 30) -- focus on picture
-, (156, 162, 255, 22, 22, 38, 30) -- focus on surface
+, (172, 178, 255, 13, 13, 24, 30) -- focus on bg
+, (172, 178, 255, 33, 33, 43, 30) -- focus on picture
+, (172, 178, 255, 22, 22, 38, 30) -- focus on surface
 ]
 
 end BeonuxTypographyProofs.Facts

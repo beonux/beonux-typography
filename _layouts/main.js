@@ -338,3 +338,37 @@
   });
 })();
 /* lang-switch:end */
+
+/* The opening: the laptop and the display from beonux.com, with a button that stops them. */
+(function opening() {
+  'use strict';
+
+  /* A button that holds moving pictures still, and remembers that it was asked to. */
+  function pauseButton(button, onChange) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      var paused = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(paused));
+      onChange(paused);
+    });
+  }
+
+  /* One motion drives both screens; it rests when nobody can see it. */
+  function enableStage(stage) {
+    var held = false;
+    var seen = false;
+    var film = stage.querySelector('video');
+    function settle() {
+      var paused = held || !seen;
+      stage.classList.toggle('paused', paused);
+      if (paused) film.pause(); else film.play().catch(function () { /* The still stays in its place. */ });
+    }
+    pauseButton(stage.querySelector('.motion-toggle'), function (value) { held = value; settle(); });
+    new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; settle(); }).observe(stage);
+    stage.classList.add('moving');
+  }
+
+  var stage = document.querySelector('[data-stage]');
+  var moves = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (stage && moves && 'IntersectionObserver' in window) enableStage(stage);
+})();

@@ -23,6 +23,7 @@ class Site(http.server.SimpleHTTPRequestHandler):
 
     extra: dict[str, tuple[int, str, str]] = {}
     stay = False
+    stayed = 0
     slow_fonts = 0.0
 
     def do_GET(self):
@@ -31,6 +32,7 @@ class Site(http.server.SimpleHTTPRequestHandler):
             time.sleep(self.slow_fonts)
         if path == "/favicon.ico" or self.stay and self.headers.get("Sec-Fetch-Mode") == "navigate":
             # No content. After a click the browser stays on its page, and the test can go on reading it.
+            Site.stayed += path != "/favicon.ico"
             self.send_response(204)
             return self.end_headers()
         if path in SCRIPTS:
@@ -67,8 +69,9 @@ class Browser:
         self.session = None
         page = next(target for target in self.call("Target.getTargets")["targetInfos"] if target["type"] == "page")
         self.session = self.call("Target.attachToTarget", targetId=page["targetId"], flatten=True)["sessionId"]
-        for part in ("Page", "Runtime", "Profiler", "Log"):
+        for part in ("Page", "Runtime", "Profiler", "Log", "Network"):
             self.call(f"{part}.enable")
+        self.call("Page.setLifecycleEventsEnabled", enabled=True)
         self.call("Emulation.setTouchEmulationEnabled", enabled=True)
         self.call("Emulation.setFocusEmulationEnabled", enabled=True)
         self.call("Profiler.startPreciseCoverage", callCount=True, detailed=True)
@@ -129,10 +132,38 @@ class Browser:
         self.events.clear()
         self.call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=1, mobile=False)
         early = self.call("Page.addScriptToEvaluateOnNewDocument", source=first)["identifier"]
-        self.call("Page.navigate", url=self.home + path)
-        while not any(event.get("method") == "Page.loadEventFired" for event in self.events):
+        # The page before may still be loading. Only what this load says counts.
+        load = self.call("Page.navigate", url=self.home + path)["loaderId"]
+        while not self.at(load, "load"):
             self.events.append(self.message())
+        del self.events[: self.at(load, "init")]
         self.call("Page.removeScriptToEvaluateOnNewDocument", identifier=early)
+
+    def at(self, load, step):
+        """Behind the message that says that this load has come to this step; 0 if there is none."""
+        for number, event in enumerate(self.events, 1):
+            if event.get("method") == "Page.lifecycleEvent" and (event["params"]["loaderId"], event["params"]["name"]) == (load, step):
+                return number
+        return 0
+
+    def quiet(self, seconds=5):
+        """Wait until everything that this page asked for has come or failed."""
+        end = time.monotonic() + seconds
+        while True:
+            # Two pictures of the screen: by then the page has asked for what is near.
+            self.run("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+            open_now = {}
+            for event in self.events:
+                kind, said = event.get("method"), event.get("params", {})
+                if kind == "Network.requestWillBeSent":
+                    open_now[said["requestId"]] = said["request"]["url"]
+                # A film goes on coming while it plays; its first answer says whether it is there.
+                elif kind in ("Network.loadingFinished", "Network.loadingFailed") or kind == "Network.responseReceived" and said["type"] == "Media":
+                    open_now.pop(said["requestId"], None)
+            if not open_now:
+                return
+            if time.monotonic() > end:
+                raise AssertionError(f"Still coming after {seconds} s: {sorted(open_now.values())}")
 
     def faults(self):
         """What the page complained about."""
