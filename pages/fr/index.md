@@ -48,6 +48,8 @@ lead: Beonux est un bureau Linux. Ses polices sont gratuites, y compris pour vos
 
 **Beonux Sans pour tout ce qui se lit.** Menus, boutons, réglages et textes longs l’utilisent.
 
+**Beonux Serif pour les longues lectures.** Elle convient à un article ou à un livre, et ses lignes s’accordent avec Beonux Sans.
+
 **Beonux Sans Mono pour le code.** Tous les caractères ont la même largeur : les colonnes restent droites.
 
 Vous les verrez toutes les trois sur [la page de la famille](/fr/family/). Les [styles de texte](/fr/text-styles/) disent quelle taille choisir.

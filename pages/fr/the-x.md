@@ -21,7 +21,12 @@ Dans la plupart des polices, deux traits se croisent pour former un x. Dans Beon
 
 ## Seulement dans les titres
 
-Les quatre bras ont besoin de place. En petit, on verrait quatre points. Le x appartient donc à Beonux Display, à partir de 29 px.
+Les quatre bras ont besoin de place. En petit, on verrait quatre points. Le x appartient donc à Beonux Display et à Beonux Serif Display, à partir de 29 px.
+
+<div class="specimen">
+<p class="f-serif-display s55 w6">Texte <span class="ital">exact</span></p>
+<p class="cap">Beonux Serif Display</p>
+</div>
 
 ## Seulement le x
 

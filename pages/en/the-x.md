@@ -21,7 +21,12 @@ In most fonts, two strokes cross to make an x. In Beonux Display, they open at t
 
 ## Only in titles
 
-The four arms need room. In small text they would look like four dots. So the x belongs to Beonux Display, at 29 px and above.
+The four arms need room. In small text they would look like four dots. So the x belongs to Beonux Display and Beonux Serif Display, at 29 px and above.
+
+<div class="specimen">
+<p class="f-serif-display s55 w6">Next <span class="ital">exact</span></p>
+<p class="cap">Beonux Serif Display</p>
+</div>
 
 ## Only the x
 

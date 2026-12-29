@@ -48,6 +48,8 @@ lead: Beonux is a Linux desktop. Its fonts are free to use in your own work. Thi
 
 **Use Beonux Sans for everything people read.** Menus, buttons, settings and long text all use it.
 
+**Use Beonux Serif for long reading.** It suits an article or a book, and its lines match Beonux Sans.
+
 **Use Beonux Sans Mono for code.** Every character has the same width, so columns line up.
 
 The [font family](/family/) shows these fonts. The [text styles](/text-styles/) tell you which size to use where.
