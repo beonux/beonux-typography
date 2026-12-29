@@ -436,6 +436,9 @@ class Scripts(unittest.TestCase):
                 with self.subTest(page, width=width):
                     self.chrome.open(page, width)
                     self.assertEqual(self.run_js(small), [])
+                    if self.run_js("document.querySelector('#nav-toggle').getClientRects().length > 0"):
+                        self.click("#nav-toggle")
+                        self.assertEqual(self.run_js(small), [], "with the menu open")
                     self.assertEqual(self.run_js("document.documentElement.scrollWidth <= innerWidth"), True)
                     # A picture is fetched when it is near, so the page may complain of it after it has loaded.
                     self.chrome.quiet()

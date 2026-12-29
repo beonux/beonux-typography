@@ -1,4 +1,4 @@
-.PHONY: build check names test coverage scripts bench prove preview
+.PHONY: build check names test coverage scripts bench live-pictures prove preview
 
 build:
 	@python3 tools/build_content.py
@@ -10,6 +10,7 @@ build:
 	@cp -a assets/_root/. public/
 	@python3 tools/finish.py
 	@python3 tools/pack.py
+	@python3 tools/prepare_publishing.py public
 
 # Fails while a finished font is missing, so an unfinished page cannot go online.
 check: names build
@@ -34,6 +35,10 @@ scripts:
 # How long the scripts and the programs take. Wants a quiet computer.
 bench:
 	@python3 tests/bench.py
+
+# Asks cloudcdn.pro for every picture of the built site. Not part of check: the pictures go online with the release.
+live-pictures: build
+	@python3 tools/live_pictures.py public
 
 prove:
 	@python3 tools/facts.py --check

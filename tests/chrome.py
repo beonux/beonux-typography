@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHROME = next(filter(None, map(shutil.which, ("google-chrome-stable", "google-chrome", "chromium"))), None)
+PICTURES = "https://cloudcdn.pro/"
 FLAGS = "--headless=new --remote-debugging-pipe --no-first-run --no-default-browser-check --disable-background-networking --disable-sync"
 # The scripts as they are written. The site serves them small, where a fault has no line.
 SCRIPTS = {f"/{Path(name).name}": ROOT / name for name in ("_layouts/main.js", "_layouts/theme-init.js", "assets/docs-search.js", "assets/type-try.js")}
@@ -166,9 +167,10 @@ class Browser:
                 raise AssertionError(f"Still coming after {seconds} s: {sorted(open_now.values())}")
 
     def faults(self):
-        """What the page complained about."""
+        """What the page complained about. A picture that is not online yet belongs to `make live-pictures`, which stops the site."""
         said = [e["params"]["exceptionDetails"]["exception"].get("description", "") for e in self.events if e.get("method") == "Runtime.exceptionThrown"]
-        return said + [e["params"]["entry"]["text"] for e in self.events if e.get("method") == "Log.entryAdded" and e["params"]["entry"]["level"] == "error"]
+        logged = [e["params"]["entry"] for e in self.events if e.get("method") == "Log.entryAdded"]
+        return said + [f"{one['text']} {one.get('url', '')}" for one in logged if one["level"] == "error" and not one.get("url", "").startswith(PICTURES)]
 
     def key(self, name, code=0, modifiers=0, text=""):
         """Press a key and let it go."""
