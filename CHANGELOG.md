@@ -3,6 +3,8 @@
 ## [0.0.1] - Unreleased
 
 - First version of the site: seven pages in English and French.
+- Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.
+- Link to the credits of the photographers in the footer.
 - Show and offer Beonux Serif, and six weights of Beonux Sans Mono with italics.
 - Give links and quiet text more contrast in light and dark, so that text reaches 7 to 1 on every background picture.
 - Check sizes, spaces and colours with Lean, and run every line of the Python programs in a test. Follow standards v0.0.27.

@@ -2,6 +2,8 @@
 {{#block "main"}}
 {{#if is_home}}<section class="hero" aria-labelledby="hero-h">
   <div class="lu-wide hero-in">
+    <div class="opening">
+    <div class="opening-copy">
     <p class="eyebrow">{{home_eyebrow}}</p>
     <h1 id="hero-h" class="hero-h">{{headline}}</h1>
     <p class="hero-lead">{{lead}}</p>
@@ -9,7 +11,10 @@
       <a class="btn btn-primary" href="{{locale_path}}family/#{{anchor_try}}">{{label_try_fonts}}</a>
       <a class="more" href="{{locale_path}}download/">{{label_download_fonts}}</a>
     </p>
-    {{> partials/machines}}
+    </div>
+    <div class="room">{{> partials/machines}}</div>
+    </div>
+    <p class="hero-meta">{{apps_note}}</p>
     <p class="hero-meta">{{home_meta}}</p>
   </div>
 </section>{{/if}}

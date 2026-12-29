@@ -105,6 +105,16 @@ class Scripts(unittest.TestCase):
 
     # The colour scheme
 
+    def test_the_opening_picture_ends_inside_every_window(self):
+        """What a browser leaves of common screens, down to a small phone and a phone on its side."""
+        windows = (2560, 1300), (1920, 945), (1512, 850), (1440, 789), (1366, 625), (1280, 600), (1024, 768), (820, 1106), (390, 664), (375, 553), (360, 640), (844, 340)
+        for path in ("/start/", "/debut/"):
+            self.chrome.open(path)
+            for width, height in windows:
+                self.chrome.call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=1, mobile=width < 600)
+                over = self.chrome.run("document.fonts.ready.then(() => Math.round(document.querySelector('.machines').getBoundingClientRect().bottom - innerHeight))")
+                self.assertLessEqual(over, 0, f"{path} at {width} by {height}")
+
     def test_colours_go_from_the_system_to_light_and_dark(self):
         self.chrome.open("/all/", first="localStorage.clear()")
         seen = []
