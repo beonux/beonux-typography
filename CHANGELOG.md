@@ -3,6 +3,9 @@
 ## [0.0.1] - Unreleased
 
 - First version of the site: seven pages in English and French.
+- Get ready for Cloudflare: a page for lost visitors in both languages, security headers, a security contact, and no empty copies of feeds and lists.
+- Refuse to go online while a picture is missing on cloudcdn.pro (`make live-pictures`).
+- Make every entry of the opened menu wide enough for a finger, and check the open menu on every page.
 - Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.
 - Link to the credits of the photographers in the footer.
 - Show and offer Beonux Serif, and six weights of Beonux Sans Mono with italics.

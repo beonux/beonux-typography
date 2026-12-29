@@ -11,6 +11,7 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 | `make coverage` | Fails if a line of a Python program in `tools/` never runs in a test. |
 | `make scripts` | Uses the built site in Chrome, with keys and with a finger. Fails if a part of a script never runs. |
 | `make bench` | Measures the scripts in Chrome and each step of the build. |
+| `make live-pictures` | Asks cloudcdn.pro for every picture and film of the built site. The site goes online only when all are there. |
 | `make prove` | Checks sizes, spaces and colours with Lean. |
 
 ## How it fits together
@@ -20,8 +21,9 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 3. `ssg` builds `public/`.
 4. `tools/finish.py` gives each page one address, writes `sitemap.xml` and sets the no-break spaces of French.
 5. `tools/pack.py` puts the TrueType files and their licences into `beonux-fonts.zip`.
-6. `tools/check.py` checks what came out.
-7. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.
+6. `tools/prepare_publishing.py` removes what the generator adds and nobody can use, and adds the page for lost visitors, the security contact and the headers.
+7. `tools/check.py` checks what came out.
+8. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.
 
 `tools/small_fonts.py` makes the files that end in `-latin.woff2`. Run it after you copy new fonts, and commit what it writes: `uv run --no-project --with fonttools --with brotli python tools/small_fonts.py`.
 

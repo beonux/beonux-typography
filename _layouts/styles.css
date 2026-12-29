@@ -942,7 +942,7 @@ kbd {
   :root:not(.no-js) .site-nav:not(.is-open) { display: none; }
   .nav-list { flex-direction: column; padding-bottom: var(--space-2xs); }
   .no-js .nav-list { flex-direction: row; flex-wrap: wrap; gap: 0.25rem 0.9rem; }
-  .nav-list a { font-size: var(--step-0); padding-inline: 0; }
+  .nav-list a { font-size: var(--step-0); padding-inline: 0; min-width: 44px; }
 }
 @media (max-width: 56rem) {
   .doc-shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
