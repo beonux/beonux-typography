@@ -78,6 +78,25 @@ class HostingTests(unittest.TestCase):
             self.assertEqual(one["assets"], {"directory": "./public", "html_handling": "auto-trailing-slash",
                                              "not_found_handling": "404-page"})
 
+    def test_nothing_goes_live_from_another_branch_or_without_its_pictures(self):
+        """The production step runs on main only, after the picture check, with the locked tool."""
+        flow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        steps = re.split(r"\n      - ", flow)
+        live = [step for step in steps if "wrangler deploy --env production" in step]
+        pictures = [step for step in steps if "make live-pictures" in step]
+        self.assertEqual((len(live), len(pictures)), (1, 1))
+        for step in live + pictures:
+            self.assertIn("if: github.event_name == 'push' && github.ref == 'refs/heads/main'", step)
+        self.assertIn("npm ci --prefix tools --ignore-scripts", flow)
+        self.assertNotIn("npx", flow)
+
+    def test_the_publishing_tool_is_locked_to_one_version(self):
+        """The list and its lock name the same exact version."""
+        wanted = json.loads((ROOT / "tools/package.json").read_text(encoding="utf-8"))["devDependencies"]
+        locked = json.loads((ROOT / "tools/package-lock.json").read_text(encoding="utf-8"))["packages"]
+        self.assertEqual(list(wanted), ["wrangler"])
+        self.assertEqual(wanted["wrangler"], locked["node_modules/wrangler"]["version"])
+
     def test_every_page_is_sent_with_the_agreed_security_headers(self):
         """The first block of the header file covers every address and holds the eight agreed names."""
         first, *lines = (ROOT / "assets/worker-headers").read_text(encoding="utf-8").split("\n\n")[0].splitlines()

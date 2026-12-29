@@ -7,3 +7,5 @@ assets/_root/fr/
 proofs/.lake/
 __pycache__/
 *.pyc
+tools/node_modules/
+.wrangler/

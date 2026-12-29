@@ -31,6 +31,10 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 
 `tests/chrome.py` gives Chrome its orders over two pipes, so no package is needed. The tests load the scripts as they are written, because the site serves them in a small form where a fault has no line. They also open every finished page on a phone and on a wide screen: nothing may complain, no page may be wider than its window, and every control must be at least 44 by 44 pixels, except a link inside a sentence.
 
+## Publishing
+
+`.github/workflows/pages.yml` publishes the site on Cloudflare: a preview for a pull request, the live site from main. It uses wrangler, locked in `tools/package-lock.json`. The environments `preview` and `production` of this repository each need the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`. Without them no preview appears and nothing goes online.
+
 ## What Lean does not check
 
 A faint picture lies behind every page. Lean does not see it, but checks the text against the worst picture there could be: all black in light, all white in dark. Lean does not check how a browser places the text.
