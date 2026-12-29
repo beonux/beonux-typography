@@ -302,7 +302,7 @@ class Check(Case):
             self.assertIn(f'aria-label="{word}Sizes"', text)
             self.assertNotIn("scrollable", text)
 
-    def test_long_title_and_short_description(self):
+    def test_a_long_title_and_a_short_description_are_named(self):
         self.page("index.html", title="T" * 61, about="Short")
         self.page("fr/index.html")
         said = self.run_check()[1]
@@ -363,7 +363,7 @@ class Facts(Case):
         self.assertEqual(worst(css, {"bg": "f7f6f2"})["picture"], "e3e2de")
         self.assertEqual(worst(css, {"bg": "0d0d18"})["picture"], "21212b")
 
-    def test_light_of_a_channel(self):
+    def test_the_light_of_a_channel_is_that_of_the_standard(self):
         light = load("facts", self.root).linear
         self.assertEqual([light(c) for c in (0, 10, 255)], [0, 3035, 10**6])
         for channel in range(11, 256):
@@ -389,7 +389,7 @@ class Coverage(Case):
         self.assertEqual((status, "never run: [4]" in said), (1, True), said)
         self.assertEqual(self.count(test, "50")[0], 0)
 
-    def test_all_lines_run(self):
+    def test_a_program_whose_lines_all_run_passes(self):
         test = "import unittest, a\nclass T(unittest.TestCase):\n    def test(self): self.assertEqual((a.f(1), a.f(0)), (1, 2))\n"
         status, said = self.count(test)
         self.assertEqual((status, "100.00%" in said), (0, True), said)
