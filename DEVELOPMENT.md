@@ -7,6 +7,7 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 | `make preview` | Builds the site and serves it on http://127.0.0.1:8790/. |
 | `make check` | Builds the site and checks links, fonts, headings, both languages and the Lean facts. |
 | `make test` | Tests the programs in `tools/`. |
+| `make names` | Fails if a function or a test is not named after the rule of the standards. |
 | `make coverage` | Fails if a line of a Python program in `tools/` never runs in a test. |
 | `make scripts` | Uses the built site in Chrome, with keys and with a finger. Fails if a part of a script never runs. |
 | `make bench` | Measures the scripts in Chrome and each step of the build. |

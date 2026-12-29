@@ -1,4 +1,4 @@
-.PHONY: build check test coverage scripts bench prove preview
+.PHONY: build check names test coverage scripts bench prove preview
 
 build:
 	@python3 tools/build_content.py
@@ -12,9 +12,13 @@ build:
 	@python3 tools/pack.py
 
 # Fails while a finished font is missing, so an unfinished page cannot go online.
-check: build
+check: names build
 	@python3 tools/check.py
 	@python3 tools/facts.py --check
+
+# Every function and every test has a name after the rule of the standards.
+names:
+	@python3 -I scripts/check_names.py
 
 test:
 	@python3 -m unittest discover -s tests
