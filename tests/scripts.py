@@ -5,6 +5,7 @@ Fails too when a part of a script never runs in a test."""
 import json
 import re
 import sys
+import time
 import unittest
 
 from chrome import ROOT, SCRIPTS, Browser, Site
@@ -81,6 +82,17 @@ class Scripts(unittest.TestCase):
 
     def click(self, selector):
         self.run_js(f"document.querySelector({json.dumps(selector)}).click()")
+
+    def leave_with_enter(self):
+        """Open the chosen answer, and wait until the browser has asked for its page."""
+        Site.stay, before = True, Site.stayed
+        self.key("Enter", 13)
+        end = time.monotonic() + 5
+        while Site.stayed == before and time.monotonic() < end:
+            time.sleep(0.01)
+        self.assertEqual(Site.stayed, before + 1)
+        # The answer of the site has to come back as well, or the page would still be left.
+        self.run_js("new Promise(done => setTimeout(done, 100))")
 
     def search(self, words):
         """Write into the search field, and wait until its panel speaks of these words."""
@@ -300,8 +312,7 @@ class Scripts(unittest.TestCase):
             self.key(name)
             seen.append(self.run_js(chosen))
         self.assertEqual(seen, ["find-o-0", "find-o-1", "find-o-0", "find-o-3", "find-o-3"])
-        Site.stay = True
-        self.key("Enter", 13)
+        self.leave_with_enter()
         self.run_js("document.activeElement.blur(); document.querySelector('#find-q').focus()")
         self.assertFalse(self.run_js("document.querySelector('#find-panel').hidden"))
 
@@ -316,9 +327,8 @@ class Scripts(unittest.TestCase):
         self.assertFalse(self.run_js("document.querySelector('#find-panel').hidden"))
         self.run_js("document.querySelector('h1').dispatchEvent(new PointerEvent('pointerdown', {bubbles: true}))")
         self.assertTrue(self.run_js("document.querySelector('#find-panel').hidden"))
-        Site.stay = True
         self.key("ArrowDown")
-        self.key("Enter", 13)
+        self.leave_with_enter()
 
     def test_words_are_found_as_a_reader_writes_them(self):
         """A plural, a slip, a synonym, the start of a word, a year, and a word that is nowhere."""
@@ -344,6 +354,17 @@ class Scripts(unittest.TestCase):
         self.assertFalse(self.run_js("!!document.querySelector('.find-answer')"))
         self.key("Enter", 13)
         self.assertTrue(self.run_js("!!document.querySelector('.find-answer')"))
+
+    def test_the_answers_close_when_the_reader_goes_on(self):
+        self.chrome.open("/small/")
+        shown = "!document.querySelector('.find-panel').hidden"
+        self.search("font")
+        self.assertTrue(self.run_js(shown))
+        self.run_js("document.querySelector('.brand').focus()")
+        self.assertFalse(self.run_js(shown))
+        self.search("letter")
+        self.run_js("document.activeElement.blur()")
+        self.assertFalse(self.run_js(shown))
 
     def test_a_broken_index_breaks_nothing_else(self):
         self.chrome.open("/broken/")
@@ -406,6 +427,8 @@ class Scripts(unittest.TestCase):
                     self.chrome.open(page, width)
                     self.assertEqual(self.run_js(small), [])
                     self.assertEqual(self.run_js("document.documentElement.scrollWidth <= innerWidth"), True)
+                    # A picture is fetched when it is near, so the page may complain of it after it has loaded.
+                    self.chrome.quiet()
                     self.assertEqual(self.chrome.faults(), [])
 
 
