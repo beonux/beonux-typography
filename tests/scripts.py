@@ -455,6 +455,25 @@ class Scripts(unittest.TestCase):
         Site.slow_fonts = 0.0
         self.chrome.call("Network.setCacheDisabled", cacheDisabled=False)
 
+    def test_the_controls_on_their_page_stand_on_the_golden_steps(self):
+        """21 between two rows, 8 between a name and its control on a phone, 44 high, and one edge on each side."""
+        measure = """(() => {
+            const box = document.querySelector('.controls').getBoundingClientRect(), of = e => e.getBoundingClientRect(), seen = new Set();
+            const rows = [...document.querySelectorAll('.controls .pair')];
+            rows.forEach((row, at) => {
+                const [name, control] = [...row.children].map(of), put = (what, size) => seen.add(`${what} ${Math.round(size)}`);
+                if (at) put('row', of(row).top - of(rows[at - 1]).bottom);
+                put('name', innerWidth < 720 ? control.top - name.bottom : control.left - name.right);
+                put('right edge', box.right - control.right);
+                row.querySelectorAll('.btn, input[type=text], select, .pick, .line').forEach(e => put('high', of(e).height));
+            });
+            return [...seen].sort() })()"""
+        for page in ("/controls/", "/fr/controls/"):
+            for width, name, edge in ((320, 8, 22), (390, 8, 22), (768, 21, 35), (1280, 21, 35)):
+                with self.subTest(page, width=width):
+                    self.chrome.open(page, width)
+                    self.assertEqual(self.run_js(measure), ["high 44", f"name {name}", f"right edge {edge}", "row 21"])
+
     def test_no_page_complains_and_every_control_fits_a_finger(self):
         """At least 44 by 44, except links inside a sentence, on a phone and on a wide screen."""
         small = f"""[...document.querySelectorAll('a, button, input, select, summary, [role=textbox]')].filter({SEEN}).filter(e => {{

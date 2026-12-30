@@ -2,7 +2,8 @@
 
 ## [0.0.1] - Unreleased
 
-- First version of the site: seven pages in English and French.
+- First version of the site: eight pages in English and French.
+- Show how the controls of Beonux work, on a page with real ones to try. A test holds their distances and sizes.
 - Open like beonux.com: header, title, button and computers have the same sizes and places on all four sites, so nothing jumps between them. A test holds the places at five window sizes.
 - Say it shorter: "Free fonts, easy to read." and "Des polices libres et lisibles."
 - Get ready for Cloudflare: a page for lost visitors in both languages, security headers, a security contact, and no empty copies of feeds and lists.

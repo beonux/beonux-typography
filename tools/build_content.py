@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://typography.beonux.com/"
 REPO = "https://github.com/beonux/beonux-typography"
-ORDER = ["index", "text-styles", "the-x", "family", "golden-ratio", "in-your-app", "download"]
-GROUPS = {"grp_guides": ORDER[:3], "grp_family": ORDER[3:5], "grp_use": ORDER[5:]}
+ORDER = ["index", "text-styles", "the-x", "controls", "family", "golden-ratio", "in-your-app", "download"]
+GROUPS = {"grp_guides": ORDER[:4], "grp_family": ORDER[4:6], "grp_use": ORDER[6:]}
 
 
 def slug(text):
