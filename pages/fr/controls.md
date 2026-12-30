@@ -30,6 +30,26 @@ Ils sont réels. Appuyez dessus, tapez dedans ou passez de l’un à l’autre a
 9. **Entrée et Échap.** Entrée fait l’action principale, Échap permet de sortir.
 10. **L’attente a sa place.** Un contrôle qui prend du temps le dit là où il est. Rien ne saute à côté.
 
+## Les fenêtres
+
+Chaque fenêtre a une petite barre au milieu de son bord supérieur. C’est sa poignée, et elle ne demande ni touche ni geste à connaître.
+
+- **Déplacer une fenêtre :** faites glisser sa poignée.
+- **Agir sur elle :** cliquez sur la poignée ou touchez-la. Quatre mots apparaissent, chacun avec ses touches.
+
+<table>
+<caption>Les quatre mots</caption>
+<thead><tr><th scope="col">Mot</th><th scope="col">Son effet</th><th scope="col">Touches</th></tr></thead>
+<tbody>
+<tr><th scope="row">Largeur</th><td>passe de la moitié de l’écran à une largeur agréable à lire, puis à tout l’écran</td><td>Super + Alt + F</td></tr>
+<tr><th scope="row">Garder visible</th><td>garde la fenêtre à sa place pendant que les autres défilent</td><td>Super + Alt + P</td></tr>
+<tr><th scope="row">Masquer</th><td>range la fenêtre, et son symbole dans le dock la ramène</td><td>Super + Alt + Y</td></tr>
+<tr><th scope="row">Fermer</th><td>ferme la fenêtre</td><td>Super + Alt + W</td></tr>
+</tbody>
+</table>
+
+Appuyez sur Échap pour quitter ces mots. Une fenêtre qui occupe tout l’écran n’a pas de poignée.
+
 ## Lequel choisir
 
 <table>
@@ -55,15 +75,34 @@ Un doigt a besoin de place. Tout ce que vous voyez se touche sur au moins 44 poi
 <caption>Tailles en points</caption>
 <thead><tr><th scope="col">Contrôle</th><th scope="col">À voir</th><th scope="col">À toucher</th><th scope="col">Coins</th></tr></thead>
 <tbody>
-<tr><th scope="row">Bouton, champ ou choix</th><td>34 de haut</td><td>44 de haut</td><td>8</td></tr>
-<tr><th scope="row">Bouton rond</th><td>34</td><td>44 sur 44</td><td>cercle</td></tr>
+<tr><th scope="row">Bouton, champ ou choix</th><td>34 de haut</td><td>44 de haut</td><td>8</td></tr>
+<tr><th scope="row">Bouton rond</th><td>34</td><td>44 sur 44</td><td>cercle</td></tr>
 <tr><th scope="row">Grand bouton rond</th><td>89</td><td>89</td><td>cercle</td></tr>
-<tr><th scope="row">Interrupteur</th><td>42 sur 26</td><td>68 sur 52</td><td>bouts ronds</td></tr>
-<tr><th scope="row">Onglet</th><td>55 de haut</td><td>55 de haut</td><td>29</td></tr>
+<tr><th scope="row">Interrupteur</th><td>42 sur 26</td><td>68 sur 52</td><td>bouts ronds</td></tr>
+<tr><th scope="row">Onglet</th><td>55 de haut</td><td>55 de haut</td><td>29</td></tr>
 </tbody>
 </table>
 
-Sur une page web, un contrôle mesure aussi 44 de haut à voir. Les distances entre les contrôles suivent [le nombre d’or](/fr/golden-ratio/).
+Sur une page web, un contrôle mesure aussi 44 de haut à voir.
+
+## Les distances
+
+Chaque distance est un pas du [nombre d’or](/fr/golden-ratio/).
+
+<table>
+<caption>Distances en points</caption>
+<thead><tr><th scope="col">Entre</th><th scope="col">Distance</th></tr></thead>
+<tbody>
+<tr><th scope="row">deux boutons côte à côte</th><td>8</td></tr>
+<tr><th scope="row">un nom et le contrôle au-dessous</th><td>8</td></tr>
+<tr><th scope="row">un symbole et son mot</th><td>8</td></tr>
+<tr><th scope="row">le bord d’un contrôle et son contenu</th><td>13</td></tr>
+<tr><th scope="row">deux groupes d’une page</th><td>21</td></tr>
+<tr><th scope="row">la page et le bord de sa fenêtre</th><td>21, ou 34 dans une grande fenêtre</td></tr>
+</tbody>
+</table>
+
+Dans une liste, une ligne fine remplace la distance.
 
 ## Les états
 
@@ -76,4 +115,4 @@ Aucun état ne se lit à la couleur seule. Une ligne, un fond ou un mot change a
 
 ## Pour les développeurs
 
-Le code et toutes les mesures sont dans [beonux-common](https://github.com/beonux/beonux-common). Une app y prend ses contrôles et ne dessine pas les siens. Un programme vérifie la place pour le doigt, les tailles et le contraste.
+Le code et toutes les mesures sont dans [beonux-common](https://github.com/beonux/beonux-common). Une app y prend ses contrôles et ne dessine pas les siens. Elle laisse 36 points libres pour la poignée, au milieu de son bord supérieur. Un programme vérifie la place pour le doigt, les tailles et le contraste.

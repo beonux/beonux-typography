@@ -30,6 +30,26 @@ These are real. Press them, type in them, or reach them with the Tab key.
 9. **Return and Escape.** Return does the main thing, and Escape leaves.
 10. **Waiting has a place.** A control that takes a while says so where it stands. Nothing beside it jumps.
 
+## Windows
+
+Each window has a small bar at the middle of its top edge. That is its handle, and you need no key and no gesture to use it.
+
+- **Move a window:** drag its handle.
+- **Do something with it:** click or tap the handle. Four words appear, each with its keys.
+
+<table>
+<caption>The four words</caption>
+<thead><tr><th scope="col">Word</th><th scope="col">What it does</th><th scope="col">Keys</th></tr></thead>
+<tbody>
+<tr><th scope="row">Width</th><td>goes from half the screen to a width that is good to read, and to all of it</td><td>Super + Alt + F</td></tr>
+<tr><th scope="row">Keep in view</th><td>holds the window in its place while the others scroll</td><td>Super + Alt + P</td></tr>
+<tr><th scope="row">Hide</th><td>puts the window away, and its symbol in the dock brings it back</td><td>Super + Alt + Y</td></tr>
+<tr><th scope="row">Close</th><td>closes the window</td><td>Super + Alt + W</td></tr>
+</tbody>
+</table>
+
+Press Escape to leave the words. A window that fills the whole screen has no handle.
+
 ## Which one to take
 
 <table>
@@ -55,15 +75,34 @@ A finger needs room. Whatever you see, you can touch at least 44 by 44 points of
 <caption>Sizes in points</caption>
 <thead><tr><th scope="col">Control</th><th scope="col">To see</th><th scope="col">To touch</th><th scope="col">Corners</th></tr></thead>
 <tbody>
-<tr><th scope="row">Button, field or choice</th><td>34 high</td><td>44 high</td><td>8</td></tr>
-<tr><th scope="row">Round button</th><td>34</td><td>44 by 44</td><td>circle</td></tr>
+<tr><th scope="row">Button, field or choice</th><td>34 high</td><td>44 high</td><td>8</td></tr>
+<tr><th scope="row">Round button</th><td>34</td><td>44 by 44</td><td>circle</td></tr>
 <tr><th scope="row">Large round button</th><td>89</td><td>89</td><td>circle</td></tr>
-<tr><th scope="row">Switch</th><td>42 by 26</td><td>68 by 52</td><td>round ends</td></tr>
-<tr><th scope="row">Tab</th><td>55 high</td><td>55 high</td><td>29</td></tr>
+<tr><th scope="row">Switch</th><td>42 by 26</td><td>68 by 52</td><td>round ends</td></tr>
+<tr><th scope="row">Tab</th><td>55 high</td><td>55 high</td><td>29</td></tr>
 </tbody>
 </table>
 
-On a web page, a control is also 44 high to see. The distances between controls follow [the golden ratio](/golden-ratio/).
+On a web page, a control is also 44 high to see.
+
+## Distances
+
+Every distance is a step of [the golden ratio](/golden-ratio/).
+
+<table>
+<caption>Distances in points</caption>
+<thead><tr><th scope="col">Between</th><th scope="col">Distance</th></tr></thead>
+<tbody>
+<tr><th scope="row">two buttons side by side</th><td>8</td></tr>
+<tr><th scope="row">a name and the control below it</th><td>8</td></tr>
+<tr><th scope="row">a symbol and its word</th><td>8</td></tr>
+<tr><th scope="row">the edge of a control and what is inside</th><td>13</td></tr>
+<tr><th scope="row">two groups on a page</th><td>21</td></tr>
+<tr><th scope="row">the page and the edge of its window</th><td>21, or 34 in a wide window</td></tr>
+</tbody>
+</table>
+
+In a list, a thin line takes the place of the distance.
 
 ## States
 
@@ -76,4 +115,4 @@ No state is told by colour alone. A line, a background or a word changes with it
 
 ## For developers
 
-The code and every measure are in [beonux-common](https://github.com/beonux/beonux-common). An app takes its controls from there and does not draw its own. A program checks the room for a finger, the sizes and the contrast.
+The code and every measure are in [beonux-common](https://github.com/beonux/beonux-common). An app takes its controls from there and does not draw its own. It leaves 36 points free for the handle, at the middle of its top edge. A program checks the room for a finger, the sizes and the contrast.
