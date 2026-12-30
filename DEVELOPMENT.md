@@ -12,7 +12,7 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 | `make licences` | Fails if a file does not name its licence. Needs `reuse`. |
 | `make coverage` | Fails if a line of a Python program in `tools/` never runs in a test. |
 | `make scripts` | Uses the built site in Chrome, with keys and with a finger. Fails if a part of a script never runs. |
-| `make bench` | Measures the scripts in Chrome and each step of the build. |
+| `make bench` | Measures the scripts in Chrome and each step of the build, and fails over a limit. |
 | `make live-pictures` | Asks cloudcdn.pro for every picture and film of the built site. The site goes online only when all are there. |
 | `make prove` | Checks sizes, spaces and colours with Lean. |
 

@@ -28,3 +28,4 @@
 - Open with the banner that beonux.com, the wiki and the press room share: the headline, two buttons, and the laptop with its display.
 - Use the lighter Periwinkle of the other sites on dark pages, `#ACB2FF`.
 - Follow the links between our own files and look for one version in all places, in `make check`. Add a citation, hooks and a container for editors.
+- Give every benchmark a limit. A figure over it fails, here and in CI.

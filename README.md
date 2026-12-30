@@ -147,19 +147,19 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 ## Benchmarks
 
-`make bench` measures the site in Chrome and each step of the build. These figures are from 28 December 2026, on a PC with 24 processors that did other work at the same time, so a quiet one is faster. Each is the middle one of many runs.
+`make bench` measures the site in Chrome and each step of the build. These figures are from 28 December 2026, on a PC with 24 processors that did other work at the same time, so a quiet one is faster. Each is the middle one of many runs. A middle figure over its limit fails, here and in CI.
 
-| What | Middle | Slowest of 20 |
-| :--- | ---: | ---: |
-| main.js, theme-init.js: a page is ready | 43.8 ms | 198.7 ms |
-| main.js: change the colours | 1.8 ms | 3.0 ms |
-| type-try.js: change the size | 0.2 ms | 1.2 ms |
-| docs-search.js: answer a question | 3.0 ms | 4.6 ms |
-| tools/build_content.py | 18.1 ms | 21.5 ms |
-| tools/build_search.py | 78.4 ms | 123.2 ms |
-| tools/finish.py | 36.9 ms | 38.4 ms |
-| tools/check.py | 71.5 ms | 110.3 ms |
-| tools/facts.py --check | 25.9 ms | 37.6 ms |
+| What | Middle | Slowest of 20 | Limit |
+| :--- | ---: | ---: | ---: |
+| main.js, theme-init.js: a page is ready | 43.8 ms | 198.7 ms | 500 ms |
+| main.js: change the colours | 1.8 ms | 3.0 ms | 16 ms |
+| type-try.js: change the size | 0.2 ms | 1.2 ms | 16 ms |
+| docs-search.js: answer a question | 3.0 ms | 4.6 ms | 16 ms |
+| tools/build_content.py | 18.1 ms | 21.5 ms | 250 ms |
+| tools/build_search.py | 78.4 ms | 123.2 ms | 1000 ms |
+| tools/finish.py | 36.9 ms | 38.4 ms | 500 ms |
+| tools/check.py | 71.5 ms | 110.3 ms | 1000 ms |
+| tools/facts.py --check | 25.9 ms | 37.6 ms | 500 ms |
 
 ---
 

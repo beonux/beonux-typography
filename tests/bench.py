@@ -1,6 +1,8 @@
 """How long the scripts of the site and the programs in tools/ take: python3 tests/bench.py, after `make build`.
 
-Each figure is the middle one of many runs, in milliseconds. A busy computer gives higher ones."""
+Each figure is the middle one of many runs, in milliseconds. A busy computer gives higher ones, so
+the limits of the build lie far above what a quiet one needs. What answers a hand has 16, one
+picture of the screen. A figure over its limit fails."""
 
 import os
 import shutil
@@ -13,6 +15,18 @@ from pathlib import Path
 
 from chrome import ROOT, Browser
 
+# What a reader or a writer waits for at most, in milliseconds.
+LIMITS = {
+    "main.js, theme-init.js: a page is ready": 500,
+    "main.js: change the colours": 16,
+    "type-try.js: change the size": 16,
+    "docs-search.js: answer a question": 16,
+    "tools/build_content.py": 250,
+    "tools/build_search.py": 1000,
+    "tools/finish.py": 500,
+    "tools/check.py": 1000,
+    "tools/facts.py --check": 500,
+}
 QUESTIONS = ["font", "golden ratio", "Which fonts can I download?", "typgraphy", "How large is a title?", "x", "mono italic", "Is the licence free for an app?"]
 SEARCH = """(async () => {
   const field = document.querySelector('#find-q'), panel = document.querySelector('#find-panel'), times = [];
@@ -68,13 +82,18 @@ def in_tools():
 
 
 def main():
-    """Print one line for each measurement."""
+    """Print one line for each measurement, and the names of those over their limit."""
+    slow = []
     print(f"load of the computer: {os.getloadavg()[0]:.1f} on {os.cpu_count()} processors")
-    print("| What | Middle | Slowest of 20 |\n| :--- | ---: | ---: |")
+    print("| What | Middle | Slowest of 20 | Limit |\n| :--- | ---: | ---: | ---: |")
     for source in (in_the_browser(), in_tools()):
         for what, times in source:
-            print(f"| {what} | {statistics.median(times):.2f} ms | {statistics.quantiles(times, n=20)[-1]:.2f} ms |", flush=True)
+            middle, limit = statistics.median(times), LIMITS[what]
+            print(f"| {what} | {middle:.2f} ms | {statistics.quantiles(times, n=20)[-1]:.2f} ms | {limit} ms |", flush=True)
+            if middle > limit:
+                slow.append(what)
+    return f"slower than the limit: {', '.join(slow)}" if slow else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
