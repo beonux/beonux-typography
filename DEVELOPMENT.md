@@ -8,11 +8,15 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 | `make check` | Builds the site and checks links, fonts, headings, both languages and the Lean facts. |
 | `make test` | Tests the programs in `tools/`. |
 | `make names` | Fails if a function or a test is not named after the rule of the standards. |
+| `make links` | Follows the links between the files of this repository, and looks for one version in all places. Part of `make check`. |
+| `make licences` | Fails if a file does not name its licence. Needs `reuse`. |
 | `make coverage` | Fails if a line of a Python program in `tools/` never runs in a test. |
 | `make scripts` | Uses the built site in Chrome, with keys and with a finger. Fails if a part of a script never runs. |
 | `make bench` | Measures the scripts in Chrome and each step of the build. |
 | `make live-pictures` | Asks cloudcdn.pro for every picture and film of the built site. The site goes online only when all are there. |
 | `make prove` | Checks sizes, spaces and colours with Lean. |
+
+`pre-commit install --hook-type pre-commit --hook-type pre-push` runs `make names links` before each commit and `make check` before each push. An editor that knows containers opens `.devcontainer`, which has all that `make check` and `make test` need.
 
 ## How it fits together
 

@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+cff-version: 1.2.0
+title: beonux-typography
+message: >-
+  If you refer to beonux-typography in research or writing, please cite it
+  with these details.
+type: software
+authors:
+  - given-names: Sebastien
+    family-names: Rousseau
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: https://github.com/beonux/beonux-typography
+url: https://github.com/beonux/beonux-typography
+abstract: >-
+  A website in English and French that shows how Beonux uses type: the
+  fonts, the sizes, the spaces and the colours, with a Lean check.
+keywords:
+  - typography
+  - fonts
+  - accessibility
+  - design-system
+  - beonux
+license:
+  - MIT
+  - Apache-2.0
+version: 0.0.1
