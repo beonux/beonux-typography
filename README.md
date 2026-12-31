@@ -59,7 +59,7 @@
 The site is not online yet. To read it, clone this repository and build it on your computer.
 
 ```sh
-git clone --depth 1 --branch feat/v0.0.1 https://github.com/beonux/beonux-typography.git
+git clone --depth 1 https://github.com/beonux/beonux-typography.git
 cd beonux-typography
 cargo install --locked --version 0.0.77 ssg
 ```
