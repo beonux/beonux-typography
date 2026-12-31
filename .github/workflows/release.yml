@@ -119,4 +119,4 @@ jobs:
         run: |
           scripts/release.sh beonux-typography notes > "$RUNNER_TEMP/notes.md"
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
-            --title "beonux-typography ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md" dist/*
+            --title "beonux-typography ${GITHUB_REF_NAME#v} (Prodigy)" --notes-file "$RUNNER_TEMP/notes.md" dist/*
