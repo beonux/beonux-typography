@@ -209,7 +209,7 @@ class Scripts(unittest.TestCase):
         held = "document.querySelector('[data-stage]').classList.contains('paused')"
         for page in ("/start/", "/debut/"):
             with self.subTest(page):
-                self.chrome.open(page, first="HTMLMediaElement.prototype.play = () => Promise.reject(new Error('no film'))")
+                self.chrome.open(page)
                 self.run_js("document.querySelector('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'})")
                 # Two pictures later the browser has said whether the opening is in sight.
                 self.run_js("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 100))))")
@@ -227,35 +227,43 @@ class Scripts(unittest.TestCase):
             if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = {moment};
         }})""")
 
-    def test_the_film_goes_on_where_it_is_seen(self):
-        """It begins once it stands whole on the display, and the laptop takes it over at the same moment."""
-        self.chrome.open("/start/", first="""
-            const at = new WeakMap(), on = new WeakSet(), film = HTMLMediaElement.prototype;
-            film.play = function () { on.add(this); return Promise.resolve(); };
-            film.pause = function () { on.delete(this); };
-            Object.defineProperty(film, 'paused', {get() { return !on.has(this); }});
-            Object.defineProperty(film, 'currentTime', {get() { return at.get(this) ?? 0; }, set(moment) { at.set(this, moment); }});""")
-        plays = "Array.from(document.querySelectorAll('[data-stage] video'), film => !film.paused).join()"
-        self.run_js("document.querySelector('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'})")
-        self.until("document.querySelector('.moving') && !document.querySelector('.paused')")
-        self.assertEqual(self.run_js(plays), "false,false")
-        self.go_to(5000)
-        self.until(f"{plays} === 'true,false'")
-        self.run_js("document.querySelector('.display video').currentTime = 5")
-        self.go_to(12800)
-        self.until("!document.querySelector('.laptop video').paused")
-        self.assertEqual(self.run_js("document.querySelector('.laptop video').currentTime"), 5)
-        self.click(".motion-toggle")
-        self.assertEqual(self.run_js(plays), "false,false")
+    def seen(self, screen, name):
+        """How much of a window one screen shows, in points of its desktop."""
+        width = 1728 if screen == "laptop" else 1920
+        return self.run_js(f"""(() => {{
+            const box = part => document.querySelector('.{screen} ' + part).getBoundingClientRect(), pane = box('.pane'), win = box('.{name}');
+            return Math.max(0, Math.min(win.right, pane.right) - Math.max(win.left, pane.left)) / pane.width * {width};
+        }})()""")
 
-    def test_a_refused_film_leaves_its_still(self):
-        """The opening goes on when the browser does not play the film."""
-        self.chrome.open("/start/", first="HTMLMediaElement.prototype.play = () => { window.refused = true; return Promise.reject(new Error('no film')); }")
+    def shown(self, screen, name):
+        """Whether a window is open on a screen."""
+        return self.run_js(f"getComputedStyle(document.querySelector('.{screen} .{name}')).opacity") == "1"
+
+    def test_the_row_runs_through_both_screens(self):
+        """The display goes on where the laptop cuts a window, and each window opens when its turn comes."""
+        self.chrome.open("/start/")
         self.run_js("document.querySelector('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'})")
         self.until("document.querySelector('.moving') && !document.querySelector('.paused')")
-        self.go_to(5000)
-        self.until("window.refused")
-        self.assertTrue(self.run_js("!!document.querySelector('.moving')"))
+        self.click(".motion-toggle")
+        # Both screens show the 13 points between them, so a window on both is seen that much more than its width.
+        for moment, name in ((0, "film"), (5300, "balloon")):
+            self.go_to(moment)
+            both = [self.seen(screen, name) for screen in ("laptop", "display")]
+            self.assertGreater(min(both), 100)
+            self.assertAlmostEqual(sum(both), 844 + 13, delta=2)
+        self.assertTrue(self.shown("display", "settings"))
+        self.assertGreater(self.seen("display", "settings"), 842)
+        self.go_to(0)
+        self.assertFalse(self.shown("display", "plan") or self.shown("display", "settings"))
+        self.go_to(8800)
+        self.assertTrue(self.shown("laptop", "songs"))
+        self.assertGreater(self.seen("laptop", "songs"), 842)
+
+    def test_a_lost_picture_does_not_hold_the_row(self):
+        self.chrome.open("/start/", first="HTMLImageElement.prototype.decode = () => { window.refused = true; return Promise.reject(new Error('no picture')); }")
+        self.run_js("document.querySelector('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'})")
+        self.until("document.querySelector('.moving')")
+        self.assertTrue(self.run_js("window.refused"))
 
     def test_the_opening_rests_for_someone_who_wants_less_motion(self):
         self.chrome.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "reduce"}])

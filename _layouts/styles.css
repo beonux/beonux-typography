@@ -1468,7 +1468,7 @@ body:has(.machines) .masthead { background: var(--stage); border-color: transpar
 /* The opening is as tall as the window under the header. The words take what they need, and the computers take the
    rest, so the moving picture is never cut off. */
 .opening { --free: calc(100svh - 4.125 * var(--unit) - clamp(1.25 * var(--unit), 3svh, 4.5 * var(--unit)) - .75 * var(--unit)); box-sizing: border-box; width: 100cqi; margin-inline: calc((100% - 100cqi) / 2); display: grid; grid-template-rows: auto minmax(calc(6 * var(--unit)), 1fr); justify-items: center; gap: clamp(.75 * var(--unit), 2.6svh, 2.5 * var(--unit));
-  height: min(var(--free), 26 * var(--unit) + max(78.6cqi, min(94cqi, 34 * var(--unit))) / 2.165); }
+  height: min(var(--free), 26 * var(--unit) + max(88.7cqi, min(94cqi, 34 * var(--unit))) / 2.523); }
 .room { container-type: size; width: 100%; display: grid; place-items: center; }
 .opening-copy { display: grid; justify-items: center; gap: calc(.6 * var(--unit)); padding-inline: calc(1.25 * var(--unit)); }
 .opening-copy > * { margin: 0 auto; }
@@ -1480,20 +1480,21 @@ body:has(.machines) .masthead { background: var(--stage); border-color: transpar
 @media (max-width: 34.99rem) { #main .opening .hero-h { min-height: 2lh; } .opening .hero-lead { min-height: 4lh; } }
 .btn { padding-inline: calc(1.4 * var(--unit)); border-radius: 8px; }
 .opening :is(.btn, .more) { font-weight: 550; font-size: calc(.9375 * var(--unit)); }
+@container (max-height: 23rem) { .machines .press { right: 0; } }
 @container (max-height: 18rem) { .machines .press { display: none; } }
 /* The narrowest phones keep one row: the sign stands for the name. */
 @media (max-width: 26rem) { .masthead .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .masthead .brand { min-width: 44px; } }
 @media (max-width: 60rem) { .no-js .nav-list { column-gap: .6rem; } .no-js .nav-list a { font-size: 1rem; } }
-.machines img, .machines video { display: block; max-width: none; border-radius: 0; }
+.machines img { display: block; max-width: none; border-radius: 0; }
 .machines .look-dark { display: none; }
 /* Seen straight on, side by side on the same ground, for one row runs through both: they share the width by the golden
-   ratio, and the pair takes the root of the golden share of the page. */
-.machines { position: relative; width: min(max(78.6cqw, min(94cqw, 34 * var(--unit))), 216.5cqh, 112 * var(--unit)); aspect-ratio: 5138 / 2370; margin: 0; }
+   ratio, and the pair takes the fourth root of the golden share of the page. */
+.machines { position: relative; width: min(max(88.7cqw, min(94cqw, 34 * var(--unit))), 252.3cqh, 112 * var(--unit)); aspect-ratio: 5138 / 2037; margin: 0; }
 /* A phone on its side: words on the left, computers on the right. */
 @media (max-height: 30rem) and (min-width: 35rem) {
   .opening { height: auto; grid-template: auto / 1fr 1fr; align-items: center; }
   .room { height: var(--free); align-self: start; }
-  .machines { width: min(94cqw, 216.5cqh); }
+  .machines { width: min(94cqw, 252.3cqh); }
   #main .opening .hero-h { font-size: 1.75rem; }
   .opening .hero-lead { font-size: 1rem; }
 }
@@ -1503,33 +1504,23 @@ body:has(.machines) .masthead { background: var(--stage); border-color: transpar
 .machine.laptop { left: 0; width: 38.2%; filter: drop-shadow(.5cqi .2cqi 1cqi rgb(20 14 8 / .28)); }
 .machine > img { width: 100%; height: auto; }
 .pane { position: absolute; overflow: hidden; }
-.display .pane { left: 1.847%; top: 2.489%; width: 96.306%; height: 71.772%; }
+.display .pane { left: 1.847%; top: 2.897%; width: 96.306%; height: 83.526%; }
 .laptop .pane { left: 7.182%; top: 3.478%; width: 85.635%; height: 84.275%; }
 /* One row of windows runs through both screens. Each screen shows its own part of it: --at says where that part begins.
    So a window that is cut at the edge of the laptop goes on at the edge of the display. One unit, --u, is one point of
-   the desktop. A window takes a quarter or a half of the laptop, and 13 points stand between two. */
+   the desktop. r-row.css says where each window stands and how the row moves; scripts/make_opening.py writes it. */
 .pane { container-type: inline-size; }
 .laptop .pane { --u: calc(100cqi / 1728); --at: 0; }
-.display .pane { --u: calc(100cqi / 1920); --at: 1728; }
-.row { --start: -864; --landed: -444; position: absolute; inset: 0; transform: translateX(calc(var(--start) * var(--u))); will-change: transform; }
-.later { position: absolute; inset: 0; }
-.win { --x: 13; --w: 851; position: absolute; left: calc((var(--x) - var(--at)) * var(--u)); top: calc(52 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(960 * var(--u)); }
-.win.notes { --x: 877; --w: 431; }
-.win.songs { --x: 1321; }
-.win.film { --x: 2185; }
-.win:is(.settings, .files) { --x: 3049; }
-.win.plan { --x: 3913; }
-.win.settings { opacity: 0; }
+.display .pane { --u: calc(100cqi / 1920); }
+.row { position: absolute; inset: 0; will-change: transform; }
+.win { position: absolute; left: calc((var(--x) - var(--at)) * var(--u)); top: calc(52 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(960 * var(--u)); }
 /* Beonux rings every window, and the one in use more brightly. Never thinner than the eye can follow at this size. */
 .win::before, .win::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: calc(13 * var(--u)); pointer-events: none; }
 .win::before { box-shadow: 0 0 0 max(.5px, var(--u)) #6b6e94; }
 .win::after { box-shadow: 0 0 0 max(1.5px, 2 * var(--u)) #9ca2ff, 0 0 0 max(2px, 3 * var(--u)) #000; opacity: 0; }
 .win.songs::after { opacity: 1; }
 .win > img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; border-radius: calc(12 * var(--u)); }
-.win.film > img { object-position: 50% 0; }
-/* The film lies on its own still, and shows once it plays. */
-.playing { position: absolute; left: 0; top: 10.21%; width: 100%; height: 79.6%; object-fit: cover; opacity: 0; }
-.moving .playing { opacity: 1; }
+.win:is(.film, .plan) > img { object-position: 50% 0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .look-light { display: none; } :root:not([data-theme="light"]) .look-dark { display: block; } }
 :root[data-theme="dark"] .look-light { display: none; }
 :root[data-theme="dark"] .look-dark { display: block; }
@@ -1539,45 +1530,83 @@ body:has(.machines) .masthead { background: var(--stage); border-color: transpar
 .motion-toggle .when-paused, .motion-toggle[aria-pressed="true"] .when-moving { display: none; }
 .motion-toggle[aria-pressed="true"] .when-paused { display: inline; }
 .machines .motion-toggle { position: absolute; right: 0; bottom: 0; z-index: 1; }
-@container (max-height: 7rem) { .machines .motion-toggle { right: -48px; } }
-/* On a phone the button stands below the computers, clear of the display. */
-@media (max-width: 50rem) and (min-height: 30.001rem) { .machines .motion-toggle { right: 0; bottom: -52px; } }
+/* Beside a small display there is more room than under it. */
+@container (max-height: 23rem) { .machines .motion-toggle { right: -52px; } }
+/* On a phone or a small tablet the button stands below the computers, clear of the display. */
+@media (max-width: 62rem) and (min-height: 30.001rem) { .machines .motion-toggle { right: 0; bottom: -52px; } }
+@media (max-height: 30rem) and (min-width: 35rem) { .machines .motion-toggle { right: 0; bottom: -52px; } }
+/* On the shortest phones the button would reach the words below. */
+@media (max-width: 30rem) and (max-height: 41rem) { .opening { margin-bottom: 44px; } }
 .machines .press { position: absolute; right: 56px; bottom: 0; height: 44px; display: flex; align-items: center; gap: .4rem; margin: 0; }
 .press .back { opacity: 0; }
 .press span { grid-area: 1 / 1; }
 .press kbd { display: grid; place-items: center; width: 2.125rem; height: 2.125rem; box-sizing: border-box; border: 1px solid var(--line); border-radius: .5rem; font: 550 1rem/1 var(--sans); color: var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--line); }
 @media (max-width: 62rem) { .machines .press { display: none; } }
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* The audio player is in use on the laptop. Option, Command and right arrow go to the film, which the edge cuts: the row moves
-     420 points, on both screens at once, until the film stands whole on the display. System Settings opens beside it, and
-     the files make room. The same with left arrow, twice, go back to the audio player, and the row comes back with it. */
-  .moving .row { animation: cross 15s cubic-bezier(.45,0,.1,1) infinite; }
-  @keyframes cross { 0%, 17%, 82%, 100% { transform: translateX(calc(var(--start) * var(--u))); } 25%, 74% { transform: translateX(calc(var(--landed) * var(--u))); } }
-  .moving .later { animation: make-room 15s cubic-bezier(.45,0,.1,1) infinite; }
-  @keyframes make-room { 0%, 42%, 82%, 100% { transform: none; } 47%, 74% { transform: translateX(calc(864 * var(--u))); } }
-  .moving .settings { animation: open 15s cubic-bezier(.2,.8,.2,1) infinite; }
-  @keyframes open { 0%, 43%, 79%, 100% { opacity: 0; transform: scale(.9); } 48%, 75% { opacity: 1; transform: none; } }
-  .moving .songs::after { animation: in-use 15s step-end infinite; }
-  @keyframes in-use { 0%, 74% { opacity: 1; } 17% { opacity: 0; } }
-  .moving .film::after { animation: film-in-use 15s step-end infinite; }
-  @keyframes film-in-use { 0%, 43%, 74% { opacity: 0; } 17%, 69% { opacity: 1; } }
-  .moving .settings::after { animation: settings-in-use 15s step-end infinite; }
-  @keyframes settings-in-use { 0%, 69% { opacity: 0; } 43% { opacity: 1; } }
-  .moving .press kbd { animation: press 15s ease-out infinite; }
-  @keyframes press { 0%, 15%, 19%, 67%, 71%, 72%, 76%, 100% { transform: none; box-shadow: 0 3px 0 var(--line); color: var(--ink); } 16%, 18%, 68%, 70%, 73%, 75% { transform: translateY(3px); box-shadow: 0 0 0 var(--line); color: var(--accent); } }
-  .moving .press span { animation: turn 15s step-end infinite; }
-  @keyframes turn { 0%, 90% { opacity: 1; } 58% { opacity: 0; } }
-  .moving .press .back { animation-name: turn-back; }
-  @keyframes turn-back { 0%, 90% { opacity: 0; } 58% { opacity: 1; } }
-  .paused :is(.row, .later, .win, .press kbd, .press span), .paused .win::after { animation-play-state: paused; }
+  .paused :is(.row, .win, .press kbd, .press span), .paused .win::after { animation-play-state: paused; }
   .machine.laptop { animation: step-in 1100ms cubic-bezier(.2,.8,.2,1) both; }
   @keyframes step-in { from { opacity: 0; transform: translateX(-9cqi); } }
   /* The display arrives from its own side at the same pace. It is never fully clear, so it still counts as the first picture. */
   .machine.display { animation: slide-in 1100ms cubic-bezier(.2,.8,.2,1) both; }
   @keyframes slide-in { from { opacity: .02; transform: translateX(9cqi); } }
 }
-
 @media print { .machines, .hero-actions { display: none; } }
+
+/* ---------- the row of windows ---------- */
+/* Written by scripts/make_opening.py of beonux.github.io. Change it there. The same on all our websites. */
+.display .pane { --at: 1715; }
+.win.notes { --x: 13; --w: 416; }
+.win.songs { --x: 442; --w: 844; }
+.win.film { --x: 1299; --w: 844; }
+.win.calendar { --x: 2156; --w: 1037; }
+.win.photo { --x: 3206; --w: 844; }
+.win.plan { --x: 4063; --w: 844; }
+.win.calculator { --x: 4920; --w: 1037; }
+.win.balloon { --x: 5970; --w: 844; }
+.win.files { --x: 6827; --w: 844; }
+.win.settings { --x: 7684; --w: 844; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes glide { 0%, 6.98% { transform: none; animation-timing-function: linear(0, 0.0001, 0.0004, 0.0013, 0.0029, 0.0055, 0.0092, 0.0142, 0.0205, 0.0282, 0.0373, 0.0479, 0.0598, 0.0731, 0.0876, 0.1032, 0.1198, 0.1371, 0.1549, 0.1729, 0.191, 0.2091, 0.2272, 0.2453, 0.2634, 0.2815, 0.2996, 0.3177, 0.3357, 0.3538, 0.3719, 0.39, 0.4081, 0.4262, 0.4443, 0.4624, 0.4805, 0.4986, 0.5166, 0.5347, 0.5528, 0.5709, 0.589, 0.6071, 0.6252, 0.6433, 0.6614, 0.6795, 0.6975, 0.7156, 0.7337, 0.7517, 0.7696, 0.7872, 0.8044, 0.8211, 0.8374, 0.853, 0.868, 0.8822, 0.8957, 0.9084, 0.9203, 0.9313, 0.9414, 0.9507, 0.959, 0.9665, 0.9731, 0.9789, 0.9838, 0.988, 0.9914, 0.9941, 0.9962, 0.9978, 0.9988, 0.9995, 0.9998, 1, 1); } 54.82%, 66.12% { transform: translateX(calc(-4906 * var(--u))); animation-timing-function: linear(0, 0.0001, 0.0004, 0.0013, 0.0029, 0.0055, 0.0092, 0.0142, 0.0205, 0.0282, 0.0373, 0.0479, 0.0598, 0.0731, 0.0876, 0.1032, 0.1198, 0.1371, 0.1549, 0.1729, 0.191, 0.2091, 0.2272, 0.2453, 0.2634, 0.2815, 0.2996, 0.3177, 0.3357, 0.3538, 0.3719, 0.39, 0.4081, 0.4262, 0.4443, 0.4624, 0.4805, 0.4986, 0.5166, 0.5347, 0.5528, 0.5709, 0.589, 0.6071, 0.6252, 0.6433, 0.6614, 0.6795, 0.6975, 0.7156, 0.7337, 0.7517, 0.7696, 0.7872, 0.8044, 0.8211, 0.8374, 0.853, 0.868, 0.8822, 0.8957, 0.9084, 0.9203, 0.9313, 0.9414, 0.9507, 0.959, 0.9665, 0.9731, 0.9789, 0.9838, 0.988, 0.9914, 0.9941, 0.9962, 0.9978, 0.9988, 0.9995, 0.9998, 1, 1); } 95.69%, 100% { transform: none; } }
+  .moving .row { animation: glide 8.854s linear infinite; }
+  @keyframes in-plan { 0%, 16.79% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 21.10%, 100% { opacity: 1; transform: none; } }
+  .moving .display .plan { animation: in-plan 8.854s linear infinite; }
+  @keyframes in-calculator { 0%, 22.89% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 27.20%, 100% { opacity: 1; transform: none; } }
+  .moving .display .calculator { animation: in-calculator 8.854s linear infinite; }
+  @keyframes in-balloon { 0%, 29.71% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 34.02%, 100% { opacity: 1; transform: none; } }
+  .moving .display .balloon { animation: in-balloon 8.854s linear infinite; }
+  @keyframes in-files { 0%, 35.45% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 39.76%, 100% { opacity: 1; transform: none; } }
+  .moving .display .files { animation: in-files 8.854s linear infinite; }
+  @keyframes in-settings { 0%, 41.55% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 45.86%, 100% { opacity: 1; transform: none; } }
+  .moving .display .settings { animation: in-settings 8.854s linear infinite; }
+  @keyframes back-notes { 0%, 65.89% { opacity: 1; transform: none; } 66.00%, 89.40% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 93.72%, 100% { opacity: 1; transform: none; } }
+  .moving .laptop .notes { animation: back-notes 8.854s linear infinite; }
+  @keyframes back-songs { 0%, 65.89% { opacity: 1; transform: none; } 66.00%, 85.48% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 89.80%, 100% { opacity: 1; transform: none; } }
+  .moving .laptop .songs { animation: back-songs 8.854s linear infinite; }
+  @keyframes back-film { 0%, 65.89% { opacity: 1; transform: none; } 66.00%, 81.94% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 86.25%, 100% { opacity: 1; transform: none; } }
+  .moving .laptop .film { animation: back-film 8.854s linear infinite; }
+  @keyframes back-calendar { 0%, 65.89% { opacity: 1; transform: none; } 66.00%, 77.72% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 82.04%, 100% { opacity: 1; transform: none; } }
+  .moving .laptop .calendar { animation: back-calendar 8.854s linear infinite; }
+  @keyframes back-photo { 0%, 65.89% { opacity: 1; transform: none; } 66.00%, 73.95% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.2,1.36,.4,1); } 78.27%, 100% { opacity: 1; transform: none; } }
+  .moving .laptop .photo { animation: back-photo 8.854s linear infinite; }
+  @keyframes use-songs { 0%, 66.12% { opacity: 1; } 16.79% { opacity: 0; } }
+  .moving .songs::after { animation: use-songs 8.854s step-end infinite; }
+  @keyframes use-plan { 0%, 22.89% { opacity: 0; } 16.79% { opacity: 1; } }
+  .moving .plan::after { animation: use-plan 8.854s step-end infinite; }
+  @keyframes use-calculator { 0%, 29.71% { opacity: 0; } 22.89% { opacity: 1; } }
+  .moving .calculator::after { animation: use-calculator 8.854s step-end infinite; }
+  @keyframes use-balloon { 0%, 35.45% { opacity: 0; } 29.71% { opacity: 1; } }
+  .moving .balloon::after { animation: use-balloon 8.854s step-end infinite; }
+  @keyframes use-files { 0%, 41.55% { opacity: 0; } 35.45% { opacity: 1; } }
+  .moving .files::after { animation: use-files 8.854s step-end infinite; }
+  @keyframes use-settings { 0%, 66.12% { opacity: 0; } 41.55% { opacity: 1; } }
+  .moving .settings::after { animation: use-settings 8.854s step-end infinite; }
+  @keyframes press { 0%, 5.85%, 49.18%, 64.99%, 90.04%, 100% { transform: none; box-shadow: 0 3px 0 var(--line); color: var(--ink); } 6.98%, 47.84% { transform: translateY(3px); box-shadow: 0 0 0 var(--line); color: var(--accent); } 66.12%, 88.71% { transform: translateY(3px); box-shadow: 0 0 0 var(--line); color: var(--accent); } }
+  .moving .press kbd { animation: press 8.854s linear infinite; }
+  @keyframes turn { 0%, 95.69% { opacity: 1; } 61.80% { opacity: 0; } }
+  .moving .press .there { animation: turn 8.854s step-end infinite; }
+  @keyframes turn-back { 0%, 95.69% { opacity: 0; } 61.80% { opacity: 1; } }
+  .moving .press .back { animation: turn-back 8.854s step-end infinite; }
+}
 
 /* ---------- typography specimens ---------- */
 @font-face { font-family: "Beonux Display"; src: url("/fonts/beonux-display-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
