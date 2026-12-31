@@ -8,7 +8,8 @@
 #   scripts/release.sh NAME source     the source
 #   scripts/release.sh NAME site       the built and checked site, for any web server
 #   scripts/release.sh NAME sums       the checksums
-#   scripts/release.sh NAME notes      prints what the changelog says about this version
+#   scripts/release.sh NAME notes      prints the text beside the files; behind it the file with what GitHub
+#                                      says about the merged changes, or nothing for a trial
 #
 # The same commit gives the same archives: names, owners and times in them are fixed.
 set -euo pipefail
@@ -36,7 +37,7 @@ sums)
     cat dist/SHA256SUMS
     ;;
 notes)
-    awk -v head="## [$version]" 'index($0, head) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md
+    python3 -I scripts/release_notes.py "$name" "$version" "${@:3}"
     ;;
 *)
     echo "release.sh: no part called $part" >&2

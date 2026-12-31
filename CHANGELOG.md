@@ -2,6 +2,15 @@
 
 ## [0.0.1] - Unreleased
 
+### Highlights
+
+* **Fonts to try and to take**: set your own words in each Beonux font, then download it with its licence.
+* **Rules with reasons**: sizes, spaces and colours follow the golden ratio, and Lean checks them.
+* **Controls you can use on the page**: how the buttons, switches and sliders of Beonux look and answer, in light and dark.
+
+### Changes
+
+- A release is described in the layout of the organisation: highlights, changes, checksums.
 - Give the controls of this site the same look as those of beonux.com: a press shows as a line in the accent, and the keyboard as a line in the colour of the text.
 - Check the form of every page with `make links`.
 - First version of the site: eight pages in English and French.
