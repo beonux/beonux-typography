@@ -255,9 +255,7 @@ class Scripts(unittest.TestCase):
 
     def test_a_lost_picture_does_not_hold_the_row(self):
         self.chrome.open("/start/", first="HTMLImageElement.prototype.decode = () => { window.refused = true; return Promise.reject(new Error('no picture')); }")
-        self.run_js("document.querySelector('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'})")
-        self.until("document.querySelector('.moving')")
-        self.assertTrue(self.run_js("window.refused"))
+        self.until("document.querySelector('.moving') && window.refused")
 
     def test_the_opening_rests_for_someone_who_wants_less_motion(self):
         self.chrome.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "reduce"}])
