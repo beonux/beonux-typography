@@ -7,7 +7,7 @@
 <h1 align="center">beonux-typography</h1>
 
 <p align="center">
-  How Beonux uses type, and how you can too: seven pages in English and French, as a website.
+  How Beonux uses type, and how you can too: eight pages in English and French, as a website.
 </p>
 
 <p align="center">
@@ -127,7 +127,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 | Area | What you find | Status |
 | :--- | :--- | :--- |
-| Pages | Typography, text styles, the x, the font family, the golden ratio, in your app, download | Written |
+| Pages | Typography, text styles, the x, the font family, the golden ratio, controls, in your app, download | Written |
 | Languages | English and French, with the same headings | Written |
 | Download | TrueType and web files of the seven fonts, and one ZIP | Works |
 | Search | Finds sections and quotes answers, in the browser | Works |
