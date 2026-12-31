@@ -6,8 +6,8 @@ repos:
   - repo: local
     hooks:
       - id: quick
-        name: make names links
-        entry: make names links
+        name: make quick
+        entry: make quick
         language: system
         pass_filenames: false
         stages: [pre-commit]

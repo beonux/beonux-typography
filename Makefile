@@ -1,4 +1,4 @@
-.PHONY: build check names links licences test coverage scripts bench live-pictures prove preview
+.PHONY: build check quick names links complexity dependencies diagrams licences test coverage scripts bench live-pictures prove preview
 
 build:
 	@python3 tools/build_content.py
@@ -13,9 +13,12 @@ build:
 	@python3 tools/prepare_publishing.py public
 
 # Fails while a finished font is missing, so an unfinished page cannot go online.
-check: names links build
+check: quick build
 	@python3 tools/check.py
 	@python3 tools/facts.py --check
+
+# What needs no built site.
+quick: names links complexity dependencies diagrams
 
 # Every function and every test has a name after the rule of the standards.
 names:
@@ -26,6 +29,18 @@ names:
 links:
 	@python3 -I scripts/check_links.py --except pages
 	@python3 -I scripts/check_versions.py
+
+# No function gets harder to read than the standards allow.
+complexity:
+	@PATH="$$HOME/.cargo/bin:$$PATH" python3 -I scripts/complexity_check.py
+
+# No package from other people comes in unseen, and each has its reason in docs/DEPENDENCIES.md.
+dependencies:
+	@python3 -I scripts/check_dependencies.py
+
+# Every diagram has a figure line, a legend and its terms.
+diagrams:
+	@python3 -I scripts/check_diagrams.py
 
 # Every file names its licence.
 licences:
