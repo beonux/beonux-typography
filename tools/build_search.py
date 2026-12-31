@@ -31,7 +31,6 @@ Standard library only; Python 3.11 or newer.
 from __future__ import annotations
 
 import gzip
-import itertools
 import json
 import math
 import re
@@ -40,6 +39,8 @@ import tomllib
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+
+from meaning import neighbours, unit
 
 THEME = Path(__file__).resolve().parent.parent
 CONTENT = THEME / "content"
@@ -161,8 +162,6 @@ TITLE_WEIGHT = 1.5
 # Words inside code blocks still match (a command, a header name) but count
 # for less than prose, so a sample request does not outrank the guide.
 CODE_WEIGHT = 0.3
-NEIGHBOURS = 2
-NEIGHBOUR_MIN = 0.4
 
 
 def fold(text: str) -> str:
@@ -286,44 +285,6 @@ def pages_of(locale: str, default: str) -> list[tuple[Path, dict, str, str]]:
     }
     found.sort(key=lambda p: order.get(p[1].get("translation_key"), 99))
     return found
-
-
-def together(sec_terms: list[Counter], keep: set[str]) -> dict[str, Counter]:
-    """How often two terms share a section."""
-    co: dict[str, Counter] = defaultdict(Counter)
-    for c in sec_terms:
-        for t, u in itertools.permutations([t for t in c if t in keep], 2):
-            co[t][u] += 1
-    return co
-
-
-def unit(row: dict[str, float]) -> dict[str, float]:
-    norm = math.sqrt(sum(v * v for v in row.values())) or 1.0
-    return {k: v / norm for k, v in row.items()}
-
-
-def cosine(a: dict[str, float], b: dict[str, float]) -> float:
-    if len(a) > len(b):
-        a, b = b, a
-    return sum(v * b.get(k, 0.0) for k, v in a.items())
-
-
-def neighbours(sec_terms: list[Counter]) -> dict[str, list[str]]:
-    """Nearest terms by cosine over PPMI vectors built from section co-occurrence."""
-    df = Counter(t for c in sec_terms for t in c)
-    vocab = [t for t, n in df.items() if n >= 2 and not t.isdigit()]
-    co, total = together(sec_terms, set(vocab)), len(sec_terms)
-    vec = {}
-    for t in vocab:
-        pmi = {u: math.log(n * total / (df[t] * df[u])) for u, n in co[t].items()}
-        vec[t] = unit({u: v for u, v in pmi.items() if v > 0})
-    near = {}
-    for t in sorted(vocab):
-        scored = sorted((-cosine(vec[t], vec[u]), u) for u, n in co[t].items() if n >= 2)
-        best = [u for score, u in scored if -score >= NEIGHBOUR_MIN][:NEIGHBOURS]
-        if best:
-            near[t] = best
-    return near
 
 
 def synonyms(lang: str, vocab: set[str]) -> dict[str, list[str]]:
@@ -451,41 +412,52 @@ def llms(pages, site: dict) -> tuple[str, str]:
     return "\n".join(out), "\n".join(full)
 
 
-def main() -> int:
-    check = "--check" in sys.argv
-    cfg = tomllib.loads((THEME / "ssg.toml").read_text(encoding="utf-8"))
+def gather(cfg: dict) -> dict[Path, str]:
+    """Every file that the search and the agents need, with its text."""
     i18n = cfg.get("i18n", {})
     default = i18n.get("default_locale", "en")
     files: dict[Path, str] = {}
     default_pages = []
     for locale in i18n.get("locales", [default]):
-        prefix = "" if locale == default else locale
-        pages, out = build_locale(locale, default, prefix)
+        pages, out = build_locale(locale, default, "" if locale == default else locale)
         files.update(out)
         if locale == default:
             default_pages = pages
-    full_index, full_text = llms(default_pages, cfg)
-    files[ROOT / "llms.txt"] = full_index
-    files[ROOT / "llms-full.txt"] = full_text
+    files[ROOT / "llms.txt"], files[ROOT / "llms-full.txt"] = llms(default_pages, cfg)
+    return files
 
-    stale = []
-    for path, text in files.items():
-        current = path.read_text(encoding="utf-8") if path.is_file() else None
-        if current != text:
-            stale.append(path)
-            if not check:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(text, encoding="utf-8")
+
+def is_stale(path: Path, text: str) -> bool:
+    """Whether the file on the disk is not this text."""
+    return not path.is_file() or path.read_text(encoding="utf-8") != text
+
+
+def tell_sizes(files: dict[Path, str]) -> None:
+    """Print how much a browser loads for each index."""
     for path in sorted(p for p in files if p.suffix == ".json"):
         raw = files[path].encode()
-        print(
-            f"{path.relative_to(THEME)}: {len(raw) / 1024:.1f} KB, {len(gzip.compress(raw, 9)) / 1024:.1f} KB gzipped"
-        )
+        small = len(gzip.compress(raw, 9)) / 1024
+        print(f"{path.relative_to(THEME)}: {len(raw) / 1024:.1f} KB, {small:.1f} KB gzipped")
+
+
+def tell_stale(stale: list[Path]) -> int:
+    """Name the files that nobody has built again."""
+    for path in stale:
+        print(f"stale: {path.relative_to(THEME)}", file=sys.stderr)
+    print("Run python3 tools/build_search.py and commit the result.", file=sys.stderr)
+    return 1
+
+
+def main() -> int:
+    check = "--check" in sys.argv
+    files = gather(tomllib.loads((THEME / "ssg.toml").read_text(encoding="utf-8")))
+    stale = [path for path, text in files.items() if is_stale(path, text)]
+    tell_sizes(files)
     if check and stale:
-        for path in stale:
-            print(f"stale: {path.relative_to(THEME)}", file=sys.stderr)
-        print("Run python3 tools/build_search.py and commit the result.", file=sys.stderr)
-        return 1
+        return tell_stale(stale)
+    for path in stale:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(files[path], encoding="utf-8")
     print(f"{len(files)} file(s) {'checked' if check else 'written'}, {len(stale)} changed")
     return 0
 

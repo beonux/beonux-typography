@@ -1,6 +1,7 @@
 """Tests of the programs in tools/. Each one runs on a small site in a folder of its own."""
 
 import contextlib
+import importlib
 import importlib.util
 import io
 import json
@@ -14,6 +15,8 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+meaning = importlib.import_module("meaning")
 ABOUT = "A description long enough for the check, which wants between one hundred and ten and one hundred and sixty letters in it."
 CONFIG = 'site_name = "Type"\nsite_description = "How we use type"\n[i18n]\ndefault_locale = "en"\nlocales = ["en", "fr"]\n'
 WORDS = {
@@ -165,7 +168,7 @@ class Search(SmallSite):
 
     def test_likeness_does_not_depend_on_the_order(self):
         one, two = {"a": 0.6, "b": 0.8}, {"a": 1.0}
-        self.assertEqual(self.search.cosine(one, two), self.search.cosine(two, one))
+        self.assertEqual(meaning.cosine(one, two), meaning.cosine(two, one))
 
 
 class Pack(Case):

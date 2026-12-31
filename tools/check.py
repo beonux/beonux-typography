@@ -48,7 +48,8 @@ def broken(link, here, pages):
     return not (PUBLIC / path.lstrip("/")).is_file()
 
 
-def page_faults(name, page, pages):
+def head_faults(name, page):
+    """The title and the description, as a search engine shows them."""
     title = re.search(r"<title>(.*?)</title>", page.text, re.S).group(1)
     about = re.search(r'<meta name="?description"? content="([^"]*)"', page.text)
     size = len(about.group(1)) if about else 0
@@ -56,6 +57,11 @@ def page_faults(name, page, pages):
         yield f"title has {len(title)} characters"
     if "404" not in name and not 110 <= size <= 160:
         yield f"description has {size} characters"
+
+
+def page_faults(name, page, pages):
+    """What is wrong with one page."""
+    yield from head_faults(name, page)
     if page.heads.count("h1") != 1:
         yield f"{page.heads.count('h1')} main headings"
     if "\u2014" in re.sub(r"<script.*?</script>", "", page.text, flags=re.S):
@@ -76,22 +82,32 @@ def map_faults(pages):
         yield from (f"{name}: second address {x}" for x in page.links if x.startswith("https://typography.") and x.endswith("index.html"))
 
 
-def main():
-    pages = load()
-    faults = [f"{n}: {f}" for n, p in sorted(pages.items()) for f in page_faults(n, p, pages)]
+def language_faults(pages):
+    """Each English page has a French one with the same headings."""
     for name, page in pages.items():
         other = pages.get("/fr" + name)
-        if not name.startswith("/fr/") and other and other.heads != page.heads:
-            faults.append(f"{name}: French has {len(other.heads)} headings, English {len(page.heads)}")
-        if not name.startswith("/fr/") and other is None:
-            faults.append(f"{name}: no French page")
-    faults += map_faults(pages)
+        if name.startswith("/fr/"):
+            continue
+        if other is None:
+            yield f"{name}: no French page"
+        elif other.heads != page.heads:
+            yield f"{name}: French has {len(other.heads)} headings, English {len(page.heads)}"
+
+
+def style_faults():
+    """Every font and picture of the style is there, and on the right host."""
     css = STYLES.read_text(encoding="utf-8")
     for url in sorted(set(re.findall(r'url\(["\']?([^"\')]+)', css))):
         if url.startswith("/") and not (PUBLIC / url.lstrip("/")).is_file():
-            faults.append(f"font missing: {url}")
+            yield f"font missing: {url}"
         elif url.startswith("http") and not url.startswith("https://cloudcdn.pro/"):
-            faults.append(f"not on cloudcdn.pro: {url}")
+            yield f"not on cloudcdn.pro: {url}"
+
+
+def main():
+    pages = load()
+    faults = [f"{n}: {f}" for n, p in sorted(pages.items()) for f in page_faults(n, p, pages)]
+    faults += [*language_faults(pages), *map_faults(pages), *style_faults()]
     json.loads((PUBLIC / "assets/search-en.json").read_text(encoding="utf-8"))
     print("\n".join(faults) or f"{len(pages)} pages checked, no faults")
     return bool(faults)
