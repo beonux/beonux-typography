@@ -6,7 +6,7 @@
 
 * **Fonts to try and to take**: set your own words in each Beonux font, then download it with its licence.
 * **Rules with reasons**: sizes, spaces and colours follow the golden ratio, and Lean checks them.
-* **Controls you can use on the page**: how the buttons, switches and sliders of Beonux look and answer, in light and dark.
+* **Controls you can use on the page**: how the buttons, fields and switches of Beonux look and answer, in light and dark.
 
 ### Changes
 
