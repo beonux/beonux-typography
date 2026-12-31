@@ -10,6 +10,7 @@
 
 ### Changes
 
+- The accent by day is a shade darker, and quiet text by night a shade lighter, as in the system and all apps.
 - In the opening one row of ten windows glides through the laptop and the display to its end and back, as on all our sites. A window that the laptop cuts goes on at the edge of the display.
 - The pages stand on a plain ground, in the colours of the other sites. Lean holds each pair of colours against 7:1 for text and 3:1 for lines.
 - The fonts are those of beonux-fonts fe578b0. Text that moves from Inter to Beonux Sans keeps its line breaks.

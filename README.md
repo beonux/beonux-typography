@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://github.com/beonux/beonux-typography/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-typography/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
   <a href="https://github.com/beonux/beonux-typography/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
-  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-3E429A?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-393D8F?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-typography"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-typography?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/19075"><img src="https://img.shields.io/cii/percentage/19075?style=for-the-badge&amp;label=OpenSSF%20Best%20Practices&amp;logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="Licence: MIT OR Apache-2.0" height="28" /></a>

@@ -27,23 +27,23 @@ def lightPairs : List (Nat × Nat × Nat × Nat × Nat × Nat × Nat) := [
 , (74, 64, 58, 242, 236, 227, 70) -- ink-muted on bg
 , (74, 64, 58, 251, 248, 243, 70) -- ink-muted on surface
 , (74, 64, 58, 255, 255, 255, 70) -- ink-muted on surface-soft
-, (62, 66, 154, 242, 236, 227, 70) -- accent on bg
-, (62, 66, 154, 251, 248, 243, 70) -- accent on surface
-, (62, 66, 154, 242, 236, 227, 70) -- accent-hover on bg
-, (62, 66, 154, 251, 248, 243, 70) -- accent-hover on surface
-, (255, 255, 255, 62, 66, 154, 70) -- accent-ink on accent
-, (62, 66, 154, 234, 236, 251, 70) -- on-accent-soft on accent-soft
+, (57, 61, 143, 242, 236, 227, 70) -- accent on bg
+, (57, 61, 143, 251, 248, 243, 70) -- accent on surface
+, (57, 61, 143, 242, 236, 227, 70) -- accent-hover on bg
+, (57, 61, 143, 251, 248, 243, 70) -- accent-hover on surface
+, (255, 255, 255, 57, 61, 143, 70) -- accent-ink on accent
+, (57, 61, 143, 234, 236, 251, 70) -- on-accent-soft on accent-soft
 , (107, 69, 0, 251, 241, 220, 70) -- warn-ink on warn-soft
 , (74, 64, 58, 251, 248, 243, 70) -- hl-comment on code-bg
 , (138, 44, 13, 251, 248, 243, 70) -- hl-string on code-bg
 , (11, 92, 58, 251, 248, 243, 70) -- hl-constant on code-bg
-, (62, 66, 154, 251, 248, 243, 70) -- hl-keyword on code-bg
+, (57, 61, 143, 251, 248, 243, 70) -- hl-keyword on code-bg
 , (10, 77, 140, 251, 248, 243, 70) -- hl-entity on code-bg
 , (90, 43, 158, 251, 248, 243, 70) -- hl-variable on code-bg
 , (133, 119, 107, 242, 236, 227, 30) -- line on bg
 , (133, 119, 107, 251, 248, 243, 30) -- line on surface
-, (62, 66, 154, 242, 236, 227, 30) -- focus on bg
-, (62, 66, 154, 251, 248, 243, 30) -- focus on surface
+, (57, 61, 143, 242, 236, 227, 30) -- focus on bg
+, (57, 61, 143, 251, 248, 243, 30) -- focus on surface
 ]
 
 /-- The same pairs when the site is dark. -/
@@ -51,12 +51,12 @@ def darkPairs : List (Nat × Nat × Nat × Nat × Nat × Nat × Nat) := [
   (241, 240, 248, 13, 13, 24, 70) -- ink on bg
 , (241, 240, 248, 22, 23, 42, 70) -- ink on surface
 , (241, 240, 248, 29, 30, 51, 70) -- ink on surface-soft
-, (180, 180, 206, 13, 13, 24, 70) -- ink-soft on bg
-, (180, 180, 206, 22, 23, 42, 70) -- ink-soft on surface
-, (180, 180, 206, 29, 30, 51, 70) -- ink-soft on surface-soft
-, (180, 180, 206, 13, 13, 24, 70) -- ink-muted on bg
-, (180, 180, 206, 22, 23, 42, 70) -- ink-muted on surface
-, (180, 180, 206, 29, 30, 51, 70) -- ink-muted on surface-soft
+, (182, 182, 207, 13, 13, 24, 70) -- ink-soft on bg
+, (182, 182, 207, 22, 23, 42, 70) -- ink-soft on surface
+, (182, 182, 207, 29, 30, 51, 70) -- ink-soft on surface-soft
+, (182, 182, 207, 13, 13, 24, 70) -- ink-muted on bg
+, (182, 182, 207, 22, 23, 42, 70) -- ink-muted on surface
+, (182, 182, 207, 29, 30, 51, 70) -- ink-muted on surface-soft
 , (172, 178, 255, 13, 13, 24, 70) -- accent on bg
 , (172, 178, 255, 22, 23, 42, 70) -- accent on surface
 , (172, 178, 255, 13, 13, 24, 70) -- accent-hover on bg
@@ -64,7 +64,7 @@ def darkPairs : List (Nat × Nat × Nat × Nat × Nat × Nat × Nat) := [
 , (13, 13, 24, 172, 178, 255, 70) -- accent-ink on accent
 , (217, 220, 255, 36, 38, 64, 70) -- on-accent-soft on accent-soft
 , (255, 210, 122, 46, 36, 16, 70) -- warn-ink on warn-soft
-, (180, 180, 206, 22, 23, 42, 70) -- hl-comment on code-bg
+, (182, 182, 207, 22, 23, 42, 70) -- hl-comment on code-bg
 , (255, 181, 158, 22, 23, 42, 70) -- hl-string on code-bg
 , (143, 227, 181, 22, 23, 42, 70) -- hl-constant on code-bg
 , (172, 178, 255, 22, 23, 42, 70) -- hl-keyword on code-bg
