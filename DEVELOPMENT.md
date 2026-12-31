@@ -1,14 +1,18 @@
 # Development (beonux-typography)
 
-You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the Lean toolchain named in `proofs/lean-toolchain`.
+You need Python 3.12 or later, Git, `ssg` 0.0.77 and `rust-code-analysis-cli` 0.0.25. `make prove` also needs the Lean toolchain named in `proofs/lean-toolchain`.
 
 | Command | What it does |
 | --- | --- |
 | `make preview` | Builds the site and serves it on http://127.0.0.1:8790/. |
 | `make check` | Builds the site and checks links, fonts, headings, both languages and the Lean facts. |
 | `make test` | Tests the programs in `tools/`. |
+| `make quick` | Runs the five checks that need no built site: names, links, complexity, packages and diagrams. Part of `make check`. |
 | `make names` | Fails if a function or a test is not named after the rule of the standards. |
 | `make links` | Follows the links between the files of this repository, and looks for one version in all places. Part of `make check`. |
+| `make complexity` | Fails if a function gets harder to read than the standards allow. |
+| `make dependencies` | Fails if a package from other people came in, or has no reason in `docs/DEPENDENCIES.md`. |
+| `make diagrams` | Fails if a diagram has no figure line, legend or terms. |
 | `make licences` | Fails if a file does not name its licence. Needs `reuse`. |
 | `make coverage` | Fails if a line of a Python program in `tools/` never runs in a test. |
 | `make scripts` | Uses the built site in Chrome, with keys and with a finger. Fails if a part of a script never runs. |
@@ -16,18 +20,11 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 | `make live-pictures` | Asks cloudcdn.pro for every picture and film of the built site. The site goes online only when all are there. |
 | `make prove` | Checks sizes, spaces and colours with Lean. |
 
-`pre-commit install --hook-type pre-commit --hook-type pre-push` runs `make names links` before each commit and `make check` before each push. An editor that knows containers opens `.devcontainer`, which has all that `make check` and `make test` need.
+`pre-commit install --hook-type pre-commit --hook-type pre-push` runs `make quick` before each commit and `make check` before each push. An editor that knows containers opens `.devcontainer`, which has all that `make check` and `make test` need.
 
 ## How it fits together
 
-1. `tools/build_content.py` joins the pages with the shared labels and writes `content/`.
-2. `tools/build_search.py` writes the search index and the Markdown copies.
-3. `ssg` builds `public/`.
-4. `tools/finish.py` gives each page one address, writes `sitemap.xml` and sets the no-break spaces of French.
-5. `tools/pack.py` puts the TrueType files and their licences into `beonux-fonts.zip`.
-6. `tools/prepare_publishing.py` removes what the generator adds and nobody can use, and adds the page for lost visitors, the security contact and the headers.
-7. `tools/check.py` checks what came out.
-8. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows the steps of the build. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.
 
 `tools/small_fonts.py` makes the files that end in `-latin.woff2`. Run it after you copy new fonts, and commit what it writes: `uv run --no-project --with fonttools --with brotli python tools/small_fonts.py`.
 
@@ -38,6 +35,10 @@ You need Python 3.12 or later, Git and `ssg` 0.0.77. `make prove` also needs the
 ## Publishing
 
 `.github/workflows/pages.yml` publishes the site on Cloudflare: a preview for a pull request, the live site from main. It uses wrangler, locked in `tools/package-lock.json`. The environments `preview` and `production` of this repository each need the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`. Without them no preview appears and nothing goes online.
+
+## Releasing
+
+`scripts/release.sh` writes the files of a release into `dist/`, and [docs/PACKAGING.md](docs/PACKAGING.md) shows how to try it. `.github/workflows/release.yml` does the same on GitHub: as a trial after a change of these files, and as a draft after a signed tag. The owner publishes the draft.
 
 ## What Lean does not check
 

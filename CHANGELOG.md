@@ -29,3 +29,6 @@
 - Use the lighter Periwinkle of the other sites on dark pages, `#ACB2FF`.
 - Follow the links between our own files and look for one version in all places, in `make check`. Add a citation, hooks and a container for editors.
 - Give every benchmark a limit. A figure over it fails, here and in CI.
+- Explain the site in `docs/`: how to use and write it, how it is built, what was decided, what comes from elsewhere, and how to check a signature.
+- Make releases that anybody can build again: the site as one archive, its checksums, and a record of who built it. A trial runs on every change of the build.
+- Hold every function to the limits of the standards, and the number of packages to what it is.
