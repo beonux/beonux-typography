@@ -35,7 +35,7 @@
  *
  * Colour is expressed only through the tokens below. Every pair the theme
  * renders is asserted at WCAG AAA (7:1 text; 4.5:1 for --line and --focus,
- * the STRICT_NONTEXT tier) by scripts/contrast.py, and the browser suites
+ * the STRICT_NONTEXT tier) by Lean in `make prove`, and the browser suites
  * measure what is painted.
  *
  * Proportion comes from one number, phi = 1.618. Spacing is 1rem times a
@@ -1010,27 +1010,27 @@ details[open] > .fold-h::after { transform: rotate(-135deg); }
 }
 
 /* Wide colour (Display P3): only the accent tokens are restated, at the
- * same luminance with an eighth more chroma. contrast.py holds these to the
- * same thresholds as the sRGB values. */
+ * same luminance with an eighth more chroma, as far as the screen has it.
+ * tests/test_wide_colours.py holds them to the usual accents and to 7:1. */
 @media (color-gamut: p3) {
   :root,
   :root[data-theme="light"] {
-    --accent: color(display-p3 0.2719 0.1700 0.7457);
-    --accent-hover: color(display-p3 0.1924 0.1274 0.6314);
-    --focus: color(display-p3 0.2719 0.1700 0.7457);
+    --accent: color(display-p3 0.2228 0.2287 0.5752);
+    --accent-hover: color(display-p3 0.2228 0.2287 0.5752);
+    --focus: color(display-p3 0.2228 0.2287 0.5752);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --accent: color(display-p3 0.7333 0.6875 1.0000);
-      --accent-hover: color(display-p3 0.8265 0.7985 1.0000);
-      --focus: color(display-p3 0.7333 0.6875 1.0000);
+      --accent: color(display-p3 0.6743 0.6929 1.0000);
+      --accent-hover: color(display-p3 0.6743 0.6929 1.0000);
+      --focus: color(display-p3 0.6743 0.6929 1.0000);
     }
   }
   :root[data-theme="dark"] {
-    --accent: color(display-p3 0.7333 0.6875 1.0000);
-    --accent-hover: color(display-p3 0.8265 0.7985 1.0000);
-    --focus: color(display-p3 0.7333 0.6875 1.0000);
+    --accent: color(display-p3 0.6743 0.6929 1.0000);
+    --accent-hover: color(display-p3 0.6743 0.6929 1.0000);
+    --focus: color(display-p3 0.6743 0.6929 1.0000);
   }
 }
 

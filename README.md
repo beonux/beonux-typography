@@ -78,7 +78,7 @@ You need Git, Make, Python 3.12 or later, and [ssg](https://crates.io/crates/ssg
 make preview
 ```
 
-Then open http://127.0.0.1:8790/.
+Then open `http://127.0.0.1:8790/`.
 
 ---
 

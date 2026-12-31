@@ -4,7 +4,7 @@ You need Python 3.12 or later, Git, `ssg` 0.0.77 and `rust-code-analysis-cli` 0.
 
 | Command | What it does |
 | --- | --- |
-| `make preview` | Builds the site and serves it on http://127.0.0.1:8790/. |
+| `make preview` | Builds the site and serves it on `http://127.0.0.1:8790/`. |
 | `make check` | Builds the site and checks links, fonts, headings, both languages and the Lean facts. |
 | `make test` | Tests the programs in `tools/`. |
 | `make quick` | Runs the five checks that need no built site: names, links, complexity, packages and diagrams. Part of `make check`. |
