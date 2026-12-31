@@ -1623,16 +1623,27 @@ body:has(.machines) .masthead { background: var(--stage); border-color: transpar
 }
 
 
-/* Controls, as in every window of Beonux: docs/CONTROLS.md of beonux-common.
-   This part is the same on all four sites. Every distance is a step of the golden ratio: 5, 8, 13, 21, 34. */
-.btn { padding-inline: 21px; }
-.btn:not(.btn-primary) { border-color: var(--line); background: var(--surface); color: var(--ink); }
-.find, .chip, .copy-btn { border-radius: 8px; }
-.chip { gap: 8px; padding-inline: 13px; border: 1px solid var(--line); }
+/* Controls, as in every window of Beonux: docs/CONTROLS.md and look/src/style.css of beonux-common.
+   This part is the same on all four sites. Every distance is a step of the golden ratio: 5, 8, 13, 21, 34.
+   On a web page a control is 44 high to see, too: no window around it gives the finger room. */
+:root {
+  --page: var(--bg); --card: var(--surface); --raised: var(--surface-soft);
+  --accent-fill: var(--accent); --line-soft: var(--hair);
+  --pressed: inset 0 0 0 1px var(--accent);
+}
+
+/* A button with words. One on each page is the main one, and it alone has the accent as its ground. */
+:root .btn { min-height: 44px; padding: 5px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); font-weight: 500; }
+:root .btn.btn-primary { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); font-weight: 600; }
+:root :is(.chip, .copy-btn, .find, .part-name, .choice-input + label, .movement label, .boot-study label, .launcher-foot label span) { border-radius: 8px; background: var(--raised); color: var(--ink); font-weight: 500; }
+:root :is(.chip, .part-name) { gap: 8px; min-height: 44px; padding-inline: 13px; border: 1px solid var(--line); }
 .doc-actions { gap: 8px; }
 @media (max-width: 30rem) { .masthead-tools, .header-inner .site-nav { gap: 0; } }
-main :is(input[type="text"], select) { min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background-color: var(--surface); color: var(--ink); }
+
+/* What a person types into, and one of a few. */
+main :is(input[type="text"], input[type="search"], select) { min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background-color: var(--raised); color: var(--ink); }
 main input::placeholder { color: var(--ink-muted); opacity: 1; }
+main select { font-weight: 500; }
 
 /* The arrow of a list stands as far from its edge as the words do from theirs. */
 main select {
@@ -1645,21 +1656,34 @@ main select {
 :root .ap-lang-toggle { gap: 8px; padding-inline: 13px; border-color: transparent; background: none; }
 :root #mode-toggle#mode-toggle.theme-toggle, :root .site-nav > #ssg-search-btn#ssg-search-btn { border-color: transparent; background: none; }
 :root .site-nav .nav-toggle.nav-toggle { border-color: transparent; background: none; }
-:root .ap-lang[open] > .ap-lang-toggle { background: color-mix(in srgb, currentColor 10%, transparent); }
+:root .ap-lang[open] > .ap-lang-toggle { background: var(--raised); }
 
-/* A press shows at once. The ground changes, and nothing moves. */
-:is(button, .btn, .chip, .choice-input + label, .movement label, .boot-study label):active { box-shadow: inset 0 0 0 99rem rgb(128 128 128 / .18); }
-:root :is(.ap-lang-toggle, .site-nav .nav-toggle.nav-toggle, #mode-toggle#mode-toggle.theme-toggle):active { background: color-mix(in srgb, currentColor 18%, transparent); box-shadow: none; }
+/* Chosen: the accent is the ground, and the words have the colour made for it. */
+:root :is(.choice-input:checked + label, .movement input:checked + label, .boot-study input:checked + label, .launcher-foot input:checked + span) { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); }
+
+/* A press shows at once: the ground changes, the line has the accent, and nothing moves. */
+:root :is(.btn, .chip, .copy-btn, .part-name, .gallery-controls button, .choice-input + label, .movement label, .boot-study label, .launcher-foot label span):active { border-color: var(--accent); background: var(--card); color: var(--ink); box-shadow: var(--pressed); }
+:root .btn.btn-primary:active { border-color: var(--accent-ink); background: var(--accent-fill); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent-ink); }
+:root :is(.ap-lang-toggle, .site-nav .nav-toggle.nav-toggle, #mode-toggle#mode-toggle.theme-toggle, .site-nav > #ssg-search-btn#ssg-search-btn, .launcher-clear):active { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Reached with the keyboard: a line of 2 in the colour of the text. */
+:root :is(a, button, .btn, summary, select):focus-visible,
+:root :is(.choice-input, .movement input, .boot-study input):focus-visible + label,
+:root .launcher-foot input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+:root main :is(input[type="text"], input[type="search"]):focus-visible { border-color: var(--accent); outline: none; box-shadow: var(--pressed); }
 
 /* Off looks off: no ground, a thin line, quiet words. It does not fade away. */
 button:disabled, .btn:disabled, .gallery-controls button:disabled { border-color: var(--line-soft, var(--hair)); background: none; color: var(--ink-muted); cursor: default; }
-button:disabled:active { box-shadow: none; }
+:root button:disabled:active { box-shadow: none; }
 
 /* Under the pointer the line grows, or a control without one gets a ground. */
 @media (hover: hover) {
-  :is(.gallery-controls button, .chip, .btn:not(.btn-primary), main :is(input[type="text"], select)):hover:not(:disabled, :active) { box-shadow: inset 0 0 0 1px var(--line); }
-  :root :is(.ap-lang-toggle, .site-nav .nav-toggle.nav-toggle, #mode-toggle#mode-toggle.theme-toggle, .site-nav > #ssg-search-btn#ssg-search-btn):hover:not(:active) { background: color-mix(in srgb, currentColor 10%, transparent); }
+  :root :is(.gallery-controls button, .chip, .part-name, .btn:not(.btn-primary), .launcher-foot input:not(:checked) + span, main select):hover:not(:disabled, :active) { box-shadow: inset 0 0 0 1px var(--line); }
+  :root main :is(input[type="text"], input[type="search"]):hover:not(:focus-visible) { box-shadow: inset 0 0 0 1px var(--line); }
+  :root .btn.btn-primary:hover:not(:active) { box-shadow: inset 0 0 0 1px var(--accent-ink); }
+  :root :is(.ap-lang-toggle, .site-nav .nav-toggle.nav-toggle, #mode-toggle#mode-toggle.theme-toggle, .site-nav > #ssg-search-btn#ssg-search-btn, .launcher-clear):hover:not(:active) { background: var(--raised); }
 }
+@media (forced-colors: active) { :root :is(a, button, .btn, summary, select, input, label):focus-visible { outline: 3px solid Highlight; } }
 
 /* The page about controls: real ones, to press and to type in. The names and the controls share the box as 1 to 1.618. */
 .prose .specimen.controls { display: grid; gap: 21px; padding: 21px; border-radius: 21px; }
@@ -1669,25 +1693,27 @@ button:disabled:active { box-shadow: none; }
 .controls :is(.btn, input[type="text"], select, .pick label, .line) { box-sizing: border-box; width: 100%; height: 44px; margin: 0; font: 500 15px/21px "Beonux Sans"; }
 .controls :is(input[type="text"], select, .line) { font-weight: 400; }
 .controls .set { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.controls .set .danger { grid-column: 1 / -1; color: var(--danger); }
+.controls .set .danger { grid-column: 1 / -1; }
+:root .controls .set .danger { color: var(--danger); }
 .controls .alone { grid-column: -2; }
 .controls .btn { padding-inline: 13px; }
-.controls .btn.main { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+:root .controls .btn.main { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); font-weight: 600; }
+:root .controls .btn.main:active { border-color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent-ink); }
 .pick { position: relative; display: block; }
 .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.pick label { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+.pick label { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); }
 .pick input:checked + label { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
-.pick input:active + label { box-shadow: inset 0 0 0 99rem rgb(128 128 128 / .18); }
+.pick input:active + label { border-color: var(--accent); background: var(--card); color: var(--ink); box-shadow: var(--pressed); }
 .line { display: flex; align-items: center; padding-inline: 13px 0; border: 1px solid var(--hair); border-radius: 8px; background: var(--bg); color: var(--ink); }
 .line label { flex: 1; line-height: 42px; cursor: pointer; }
 /* It looks 42 by 26, and a finger can press 58 by 44. */
 .switch { position: relative; appearance: none; flex: none; width: 58px; height: 44px; margin: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
 .switch::before, .switch::after { content: ""; position: absolute; box-sizing: border-box; }
-.switch::before { inset: 9px 8px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.switch::before { inset: 9px 8px; border: 1px solid var(--line); border-radius: 13px; background: var(--raised); }
 .switch::after { top: 13px; left: 12px; width: 18px; height: 18px; border-radius: 50%; background: var(--line); transition: transform 150ms; }
 .switch:checked::before { border-color: var(--accent); background: var(--accent); }
 .switch:checked::after { background: var(--accent-ink); transform: translateX(16px); }
-.switch:active::before { box-shadow: inset 0 0 0 99rem rgb(128 128 128 / .18); }
+.switch:active::before { border-color: var(--accent); box-shadow: var(--pressed); }
 .controls :is(.btn, select, input):focus-visible, .pick input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (min-width: 45rem) {
   .prose .specimen.controls { padding: 34px; }

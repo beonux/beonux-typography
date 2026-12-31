@@ -22,6 +22,8 @@ You need Python 3.12 or later, Git, `ssg` 0.0.77 and `rust-code-analysis-cli` 0.
 
 `pre-commit install --hook-type pre-commit --hook-type pre-push` runs `make quick` before each commit and `make check` before each push. An editor that knows containers opens `.devcontainer`, which has all that `make check` and `make test` need.
 
+CI proves this way with each push: the job Dev container starts from an empty Ubuntu, installs `ssg` with the command of the README, and runs `make check test` on a fresh copy of the repository.
+
 ## How it fits together
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows the steps of the build. `tools/facts.py` writes the sizes, spaces and colours to `proofs/BeonuxTypographyProofs/Facts.lean`. Commit that file.

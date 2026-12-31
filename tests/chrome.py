@@ -52,11 +52,17 @@ class Site(http.server.SimpleHTTPRequestHandler):
         """Say nothing: a test speaks only when it fails."""
 
 
+class Server(http.server.ThreadingHTTPServer):
+    """A busy computer answers late: many connections can wait, and not only five."""
+
+    request_queue_size = 128
+
+
 class Browser:
     """One Chrome with one page, and what it has run of every script."""
 
     def __init__(self):
-        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Site, directory=ROOT / "public"))
+        self.server = Server(("127.0.0.1", 0), functools.partial(Site, directory=ROOT / "public"))
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.home = f"http://127.0.0.1:{self.server.server_port}"
         self.folder, self.number, self.events, self.rest, self.ran = tempfile.mkdtemp(), 0, [], b"", {}

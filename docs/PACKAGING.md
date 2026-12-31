@@ -2,7 +2,7 @@
 
 # Packaging
 
-This repository has no package for a computer, and needs none: it is a website, and its readers use a browser.
+Nobody packages this repository: it is a website, and its readers use a browser. So there is no recipe for a distribution, and none is missing.
 
 | What | Where it is offered |
 | :--- | :--- |

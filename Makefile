@@ -28,6 +28,7 @@ names:
 # built site are checked by tools/check.py.
 links:
 	@python3 -I scripts/check_links.py --except pages
+	@python3 -I scripts/check_form.py --except pages
 	@python3 -I scripts/check_versions.py
 
 # No function gets harder to read than the standards allow.
