@@ -15,13 +15,13 @@ LANGUAGES = ("en", "fr")
 TEXT, SIGN = 70, 30
 # Letters or a sign, what lies behind it, and the least contrast in tenths.
 PAIRS = [
-    *((ink, back, TEXT) for ink in ("ink", "ink-soft", "ink-muted") for back in ("bg", "picture", "surface", "surface-soft")),
-    *((ink, back, TEXT) for ink in ("accent", "accent-hover") for back in ("bg", "picture", "surface")),
+    *((ink, back, TEXT) for ink in ("ink", "ink-soft", "ink-muted") for back in ("bg", "surface", "surface-soft")),
+    *((ink, back, TEXT) for ink in ("accent", "accent-hover") for back in ("bg", "surface")),
     ("accent-ink", "accent", TEXT),
     ("on-accent-soft", "accent-soft", TEXT),
     ("warn-ink", "warn-soft", TEXT),
     *((f"hl-{name}", "code-bg", TEXT) for name in ("comment", "string", "constant", "keyword", "entity", "variable")),
-    *((mark, back, SIGN) for mark in ("line", "focus") for back in ("bg", "picture", "surface")),
+    *((mark, back, SIGN) for mark in ("line", "focus") for back in ("bg", "surface")),
 ]
 
 
@@ -29,17 +29,6 @@ def colours(css, opening):
     """The six-digit colours of the first block that starts with `opening`."""
     block = css.split(opening, 1)[1].split("}", 1)[0]
     return dict(re.findall(r"--([\w-]+): #([0-9a-f]{6});", block))
-
-
-def picture(css, palette):
-    """The page colour where the picture over it is worst: all black on a light page, all white on a dark one."""
-    veil = int(re.search(r"--beonux-wall\);[^}]*?opacity: 0\.(\d\d);", css)[1])
-    page = [int(palette["bg"][i : i + 2], 16) for i in (0, 2, 4)]
-    if sum(page) > 384:
-        worst = [c * (100 - veil) // 100 for c in page]
-    else:
-        worst = [-(-(c * (100 - veil) + 255 * veil) // 100) for c in page]
-    return palette | {"picture": bytes(worst).hex()}
 
 
 def linear(channel):
@@ -83,8 +72,8 @@ def lean(name, kind, rows):
 
 def facts():
     css = (ROOT / "_layouts/styles.css").read_text(encoding="utf-8")
-    light = picture(css, colours(css, ':root[data-theme="light"] {'))
-    dark = picture(css, same("dark colours", [colours(css, s) for s in (':root[data-theme="dark"] {', ':root:not([data-theme="light"]) {')]))
+    light = colours(css, ':root[data-theme="light"] {')
+    dark = same("dark colours", [colours(css, s) for s in (':root[data-theme="dark"] {', ':root:not([data-theme="light"]) {')])
     spaces = [int(rem.replace(".", "").ljust(4, "0")) for rem in re.findall(r"--space-\w+: (\d(?:\.\d{3})?)rem;", css)]
     classes = [int(n) for n in re.findall(r"\.s(\d+) \{", css)]
     rows = "(Nat × Nat × Nat × Nat × Nat × Nat × Nat)"

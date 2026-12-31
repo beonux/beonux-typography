@@ -358,13 +358,8 @@ class Facts(Case):
         self.change("pages/fr/text-styles.md", "| 13 px |", "| 14 px |")
         self.assertRaisesRegex(SystemExit, "sizes: these should be the same", load("facts", self.root).facts)
         self.change("pages/fr/text-styles.md", "| 14 px |", "| 13 px |")
-        self.change("_layouts/styles.css", "    --ink: #f3f4f8;", "    --ink: #f3f4f9;")
+        self.change("_layouts/styles.css", "    --ink: #f1f0f8;", "    --ink: #f1f0f9;")
         self.assertRaisesRegex(SystemExit, "dark colours", load("facts", self.root).facts)
-
-    def test_the_worst_picture_is_black_in_light_and_white_in_dark(self):
-        worst, css = load("facts", self.root).picture, "url: var(--beonux-wall);\n  opacity: 0.08;"
-        self.assertEqual(worst(css, {"bg": "f7f6f2"})["picture"], "e3e2de")
-        self.assertEqual(worst(css, {"bg": "0d0d18"})["picture"], "21212b")
 
     def test_the_light_of_a_channel_is_that_of_the_standard(self):
         light = load("facts", self.root).linear

@@ -46,4 +46,4 @@ La licence couvre les polices. Elle ne couvre ni le nom Beonux, ni le symbole b,
 
 ## D’où elles viennent
 
-Beonux Sans et Beonux Display partent d’[Inter](https://rsms.me/inter/), de Rasmus Andersson et de ses contributeurs. Beonux Serif est adaptée de [Source Serif 4](https://github.com/adobe-fonts/source-serif), dessinée par Frank Grießhammer chez Adobe. Les polices des autres écritures partent de [Noto](https://fonts.google.com/noto). Merci à toutes les personnes qui les ont faites, et qui ont choisi de les partager.
+Beonux Sans et Beonux Display partent d’[Inter](https://rsms.me/inter/), de Rasmus Andersson et de ses contributeurs. Chaque lettre de Beonux Sans a la même largeur que dans Inter 4.1 : un texte qui vient d’Inter garde ses retours à la ligne. Beonux Serif est adaptée de [Source Serif 4](https://github.com/adobe-fonts/source-serif), dessinée par Frank Grießhammer chez Adobe. Les polices des autres écritures partent de [Noto](https://fonts.google.com/noto). Merci à toutes les personnes qui les ont faites, et qui ont choisi de les partager.

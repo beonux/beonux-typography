@@ -1,8 +1,7 @@
 import BeonuxTypographyProofs.Facts
 
 /-! The sizes, spaces and colours of the site, held against the rules.
-    The facts come from the style sheet and the pages. A faint picture lies over the page colour, so the rules also
-    hold the text against that colour with black or white mixed in, which is worse than any picture can be. -/
+    The facts come from the style sheet and the pages. -/
 namespace BeonuxTypographyProofs.Site
 
 /-- `next` is the whole number nearest to `size` × (1 + √5) / 2.

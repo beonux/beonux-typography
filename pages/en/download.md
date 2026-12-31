@@ -46,4 +46,4 @@ The licence covers the fonts. It does not cover the Beonux name, the b symbol or
 
 ## Where they come from
 
-Beonux Sans and Beonux Display are built on [Inter](https://rsms.me/inter/) by Rasmus Andersson and its contributors. Beonux Serif is adapted from [Source Serif 4](https://github.com/adobe-fonts/source-serif) by Frank Grießhammer at Adobe. The fonts for other scripts are built on [Noto](https://fonts.google.com/noto). Thank you to everyone who made them, and who chose to share them.
+Beonux Sans and Beonux Display are built on [Inter](https://rsms.me/inter/) by Rasmus Andersson and its contributors. Every letter of Beonux Sans is as wide as in Inter 4.1, so text that moves from Inter keeps its line breaks. Beonux Serif is adapted from [Source Serif 4](https://github.com/adobe-fonts/source-serif) by Frank Grießhammer at Adobe. The fonts for other scripts are built on [Noto](https://fonts.google.com/noto). Thank you to everyone who made them, and who chose to share them.

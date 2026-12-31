@@ -10,6 +10,9 @@
 
 ### Changes
 
+- The opening shows one row of windows through both computers, as on the other Beonux sites. A window that the laptop cuts goes on at the edge of the display.
+- The pages stand on a plain ground, in the colours of the other sites. Lean holds each pair of colours against 7:1 for text and 3:1 for lines.
+- The fonts are those of beonux-fonts fe578b0. Text that moves from Inter to Beonux Sans keeps its line breaks.
 - A release is described in the layout of the organisation: highlights, changes, checksums.
 - Give the controls of this site the same look as those of beonux.com: a press shows as a line in the accent, and the keyboard as a line in the colour of the text.
 - Check the form of every page with `make links`.

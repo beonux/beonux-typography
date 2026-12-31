@@ -4,6 +4,7 @@ import functools
 import http.server
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -17,6 +18,13 @@ PICTURES = "https://cloudcdn.pro/"
 FLAGS = "--headless=new --remote-debugging-pipe --no-first-run --no-default-browser-check --disable-background-networking --disable-sync"
 # The scripts as they are written. The site serves them small, where a fault has no line.
 SCRIPTS = {f"/{Path(name).name}": ROOT / name for name in ("_layouts/main.js", "_layouts/theme-init.js", "assets/docs-search.js", "assets/type-try.js")}
+
+
+def as_written(name):
+    """A page of the site that loads the scripts as they are written, so that each line counts."""
+    page = (ROOT / f"public/{name}index.html").read_text(encoding="utf-8")
+    page = re.sub(r'<script src="/(?:assets/)?([a-z-]+)\.\w+\.js"( defer)?[^>]*>', r'<script src="/\1.js"\2>', page)
+    return re.sub(r"/assets/docs-search\.\w+\.js", "/docs-search.js", page)
 
 
 class Site(http.server.SimpleHTTPRequestHandler):

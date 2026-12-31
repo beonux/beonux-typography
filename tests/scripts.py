@@ -3,41 +3,15 @@
 Fails too when a part of a script never runs in a test."""
 
 import json
-import re
 import sys
 import time
 import unittest
 
-from chrome import ROOT, SCRIPTS, Browser, Site
+from chrome import ROOT, SCRIPTS, Browser, Site, as_written
+from places import NAMES, PLACES, PLACES_JS
 from samples import INDEX, LINKS, MORE
 
 SEEN = "e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' }"
-
-
-def as_written(name):
-    """A page of the site that loads the scripts as they are written, so that each line counts."""
-    page = (ROOT / f"public/{name}index.html").read_text(encoding="utf-8")
-    page = re.sub(r'<script src="/(?:assets/)?([a-z-]+)\.\w+\.js"( defer)?[^>]*>', r'<script src="/\1.js"\2>', page)
-    return re.sub(r"/assets/docs-search\.\w+\.js", "/docs-search.js", page)
-# Where the opening of every Beonux site stands, so that nothing jumps from one site to the other: the height of the
-# header, the left edge of the logo, the top of title and button, and left, top and width of the computers.
-# This table is the same in all repositories. Change it in all of them, or in none.
-PLACES = {(1920, 945): (65, 106, 126, 361, 489, 430, 942), (1440, 900): (65, 79, 124, 344, 275, 412, 890),
-          (1280, 720): (65, 70, 117, 307, 325, 371, 631), (820, 1106): (61, 45, 124, 292, 138, 437, 544),
-          (390, 664): (61, 20, 112, 339, 12, 426, 367)}
-NAMES = ("header height", "logo", "title", "button", "left of the computers", "top of the computers", "width of the computers")
-PLACES_JS = """(async () => {
-  await document.fonts.ready;
-  scrollTo(0, 0);
-  await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
-  const box = name => document.querySelector(name)?.getBoundingClientRect();
-  const title = document.querySelector('.opening h1'), computers = box('.opening .machines');
-  if (!title || !computers) return null;
-  const words = document.createRange();
-  words.selectNodeContents(title.lastChild);
-  return [box('.site-header').height, box('.site-header .brand').left, words.getBoundingClientRect().top,
-          box('.opening .btn').top, computers.left, computers.top, computers.width];
-})()"""
 
 
 class Scripts(unittest.TestCase):
@@ -246,6 +220,42 @@ class Scripts(unittest.TestCase):
                 self.assertFalse(self.run_js(held))
                 self.run_js("scrollTo({top: document.body.scrollHeight, behavior: 'instant'})")
                 self.until(held)
+
+    def go_to(self, moment):
+        """Move the row of the opening on to a moment, in thousandths of a second."""
+        self.run_js(f"""document.querySelector('[data-stage]').getAnimations({{subtree: true}}).forEach(motion => {{
+            if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = {moment};
+        }})""")
+
+    def test_the_film_goes_on_where_it_is_seen(self):
+        """It begins once it stands whole on the display, and the laptop takes it over at the same moment."""
+        self.chrome.open("/start/", first="""
+            const at = new WeakMap(), on = new WeakSet(), film = HTMLMediaElement.prototype;
+            film.play = function () { on.add(this); return Promise.resolve(); };
+            film.pause = function () { on.delete(this); };
+            Object.defineProperty(film, 'paused', {get() { return !on.has(this); }});
+            Object.defineProperty(film, 'currentTime', {get() { return at.get(this) ?? 0; }, set(moment) { at.set(this, moment); }});""")
+        plays = "Array.from(document.querySelectorAll('[data-stage] video'), film => !film.paused).join()"
+        self.run_js("document.querySelector('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'})")
+        self.until("document.querySelector('.moving') && !document.querySelector('.paused')")
+        self.assertEqual(self.run_js(plays), "false,false")
+        self.go_to(5000)
+        self.until(f"{plays} === 'true,false'")
+        self.run_js("document.querySelector('.display video').currentTime = 5")
+        self.go_to(12800)
+        self.until("!document.querySelector('.laptop video').paused")
+        self.assertEqual(self.run_js("document.querySelector('.laptop video').currentTime"), 5)
+        self.click(".motion-toggle")
+        self.assertEqual(self.run_js(plays), "false,false")
+
+    def test_a_refused_film_leaves_its_still(self):
+        """The opening goes on when the browser does not play the film."""
+        self.chrome.open("/start/", first="HTMLMediaElement.prototype.play = () => { window.refused = true; return Promise.reject(new Error('no film')); }")
+        self.run_js("document.querySelector('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'})")
+        self.until("document.querySelector('.moving') && !document.querySelector('.paused')")
+        self.go_to(5000)
+        self.until("window.refused")
+        self.assertTrue(self.run_js("!!document.querySelector('.moving')"))
 
     def test_the_opening_rests_for_someone_who_wants_less_motion(self):
         self.chrome.call("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "reduce"}])
