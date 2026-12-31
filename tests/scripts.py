@@ -8,7 +8,7 @@ import time
 import unittest
 
 from chrome import ROOT, SCRIPTS, Browser, Site, as_written
-from places import NAMES, PLACES, PLACES_JS
+from places import MOVE_JS, NAMES, PART_JS, PLACES, PLACES_JS
 from samples import INDEX, LINKS, MORE
 
 SEEN = "e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' }"
@@ -223,17 +223,11 @@ class Scripts(unittest.TestCase):
 
     def go_to(self, moment):
         """Move the row of the opening on to a moment, in thousandths of a second."""
-        self.run_js(f"""document.querySelector('[data-stage]').getAnimations({{subtree: true}}).forEach(motion => {{
-            if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = {moment};
-        }})""")
+        self.run_js(MOVE_JS % moment)
 
     def seen(self, screen, name):
         """How much of a window one screen shows, in points of its desktop."""
-        width = 1728 if screen == "laptop" else 1920
-        return self.run_js(f"""(() => {{
-            const box = part => document.querySelector('.{screen} ' + part).getBoundingClientRect(), pane = box('.pane'), win = box('.{name}');
-            return Math.max(0, Math.min(win.right, pane.right) - Math.max(win.left, pane.left)) / pane.width * {width};
-        }})()""")
+        return self.run_js(PART_JS % {"screen": screen, "name": name, "points": 1728 if screen == "laptop" else 1920})
 
     def shown(self, screen, name):
         """Whether a window is open on a screen."""

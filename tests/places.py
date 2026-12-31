@@ -23,3 +23,12 @@ PLACES_JS = """(async () => {
   return [box('.site-header').height, box('.site-header .brand').left, words.getBoundingClientRect().top,
           box('.opening .btn').top, computers.left, computers.top, computers.width];
 })()"""
+
+# The row of the opening at a moment, and how much of a window one screen shows.
+MOVE_JS = """document.querySelector('[data-stage]').getAnimations({subtree: true}).forEach(motion => {
+    if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = %d;
+})"""
+PART_JS = """(() => {
+    const box = part => document.querySelector('.%(screen)s ' + part).getBoundingClientRect(), pane = box('.pane'), win = box('.%(name)s');
+    return Math.max(0, Math.min(win.right, pane.right) - Math.max(win.left, pane.left)) / pane.width * %(points)d;
+})()"""
