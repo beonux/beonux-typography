@@ -67,7 +67,7 @@ Gardez Beonux Sans pour les menus et les boutons : votre application sera chez e
 
 ## Laisser chacun choisir sa taille
 
-La taille du texte se règle dans System Settings, sous Appearance. Aujourd’hui, elle change la barre, le lanceur et les panneaux, mais pas encore les applications. Préparez dès maintenant la vôtre à un texte plus grand.
+La taille du texte se règle dans System Settings, sous Appearance. Elle change dans la barre, le lanceur, les panneaux et les applications de Beonux. Préparez aussi la vôtre à un texte plus grand.
 
 **Laissez le texte passer à la ligne.** Ne le coupez pas. Un texte peut être bien plus long dans une autre langue.
 

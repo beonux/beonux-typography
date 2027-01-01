@@ -67,7 +67,7 @@ Keep menus and buttons in Beonux Sans, so that your app feels at home.
 
 ## Let people choose their size
 
-People set their text size in System Settings, under Appearance. Today it changes the bar, the launcher and the panels, but not yet the apps. Make your app ready for larger text now.
+People set their text size in System Settings, under Appearance. It changes the bar, the launcher, the panels and the apps of Beonux. Make your app ready for larger text too.
 
 **Let text wrap.** Do not cut it off. Text can be much longer in another language.
 
