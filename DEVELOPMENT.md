@@ -23,7 +23,7 @@ You need Python 3.12 or later, Git, `ssg` 0.0.77 and `rust-code-analysis-cli` 0.
 
 `pre-commit install --hook-type pre-commit --hook-type pre-push` runs `make quick` before each commit and `make check` before each push. An editor that knows containers opens `.devcontainer`, which has all that `make check` and `make test` need.
 
-CI proves this way with each push: the job Dev container starts from an empty Ubuntu, installs `ssg` with the command of the README, and runs `make check test` on a fresh copy of the repository.
+CI tries this way with each push. The job Dev container starts from an empty Ubuntu and installs `ssg` with the command of the README. Then it runs `make check test` on a fresh copy of the repository.
 
 ## How it fits together
 
@@ -33,7 +33,7 @@ CI proves this way with each push: the job Dev container starts from an empty Ub
 
 `tools/coverage.py` is the same file as in beonux-fonts.
 
-`tests/chrome.py` gives Chrome its orders over two pipes, so no package is needed. The tests load the scripts as they are written, because the site serves them in a small form where a fault has no line. They also open every finished page on a phone and on a wide screen: nothing may complain, no page may be wider than its window, and every control must be at least 44 by 44 pixels, except a link inside a sentence.
+`tests/chrome.py` gives Chrome its orders over two pipes, so no package is needed. The tests load the scripts as they are written, because the site serves them in a small form where a fault has no line. They also open every finished page on a phone and on a wide screen. Nothing may complain, and no page may be wider than its window. Every control must be at least 44 by 44 pixels, except a link inside a sentence.
 
 ## Publishing
 

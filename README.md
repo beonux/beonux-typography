@@ -109,6 +109,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | [beonux-music](https://github.com/beonux/beonux-music) | Audio Player. In preparation. | Apps |
 | [beonux-terminal](https://github.com/beonux/beonux-terminal) | Terminal, for people who type commands. In preparation. | Apps |
 | [beonux-calculator](https://github.com/beonux/beonux-calculator) | Calculator, with exact fractions, units and a list of sums. In preparation. | Apps |
+| [beonux-app-store](https://github.com/beonux/beonux-app-store) | Apps: find and get what does a task. In preparation. | Apps |
 | [beonux-calendar](https://github.com/beonux/beonux-calendar) | Calendar, kept in one file on the computer. In preparation. | Apps |
 | [beonux-clock](https://github.com/beonux/beonux-clock) | Clock: world times, alarms, a stopwatch and timers. In preparation. | Apps |
 | [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
@@ -148,7 +149,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 ## Benchmarks
 
-`make bench` measures the site in Chrome and each step of the build. These figures are from 28 December 2026, on a PC with 24 processors that did other work at the same time, so a quiet one is faster. Each is the middle one of many runs. A middle figure over its limit fails, here and in CI.
+`make bench` measures the site in Chrome and each step of the build. These figures are from 28 December 2026, on a PC with 24 processors. It did other work at the same time, so a quiet one is faster. Each is the middle one of many runs. A middle figure over its limit fails, here and in CI.
 
 | What | Middle | Slowest of 20 | Limit |
 | :--- | ---: | ---: | ---: |
@@ -176,7 +177,7 @@ The words you type are compared with an index that the site brings along. Nothin
 
 ### Sizes and colours are proved
 
-`make prove` checks with Lean that the text sizes and spaces follow the golden ratio where the pages say so, and that text reaches a contrast of 7 to 1 in light and in dark. [DEVELOPMENT.md](DEVELOPMENT.md) says what Lean does not check.
+`make prove` checks two things with Lean. The text sizes and spaces follow the golden ratio where the pages say so. Text reaches a contrast of 7 to 1 in light and in dark. [DEVELOPMENT.md](DEVELOPMENT.md) says what Lean does not check.
 
 ---
 
