@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 
-# How to use and write the site
+# beonux-typography: user manual
 
 ## Read
 

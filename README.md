@@ -20,6 +20,10 @@
   <a href="#requirements"><img src="https://img.shields.io/badge/Python-3.12-93450a.svg?style=for-the-badge&amp;logo=python" alt="Python 3.12" height="28" /></a>
 </p>
 
+<p align="center">
+  There is no demo here: <code>make preview</code> shows the whole website on your computer.
+</p>
+
 ---
 
 ## Contents
